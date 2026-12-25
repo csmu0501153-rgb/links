@@ -1,866 +1,617 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ocean & Yvonne</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ocean & Yvonne｜一路往北的免費旅遊攻略</title>
+<meta name="description" content="收集旅途中的不期而遇，與那些剛好很好吃的蔬食日常。鎌倉、哥本哈根、斯德哥爾摩、冰島、羅弗敦免費旅遊攻略。">
+<meta name="theme-color" content="#3D93D6">
+<meta property="og:title" content="Ocean & Yvonne｜一路往北的免費旅遊攻略">
+<meta property="og:description" content="從台灣最北端出發，一路走到極光底下。">
+<meta property="og:image" content="https://csmu0501153-rgb.github.io/links/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=WDXL+Lubrifont+TC&display=swap" rel="stylesheet">
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#12233F;--paper:#FFFDF6;--lamp:#FFCF6E;--pad:clamp(20px,5vw,72px);--disp:"WDXL Lubrifont TC","Noto Sans TC",sans-serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+html{-webkit-text-size-adjust:100%;background:#145F86}
+body{font-family:var(--body);color:var(--paper);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:4px}
+#sky{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;z-index:-1}
+.top{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top)) var(--pad) 14px;transition:color .5s}
+.me{white-space:nowrap;display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--disp);font-size:23px;line-height:1;margin-right:auto}
+.me img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#8fb4c4}
+.tbtn{white-space:nowrap;min-height:44px;padding:0 16px;border-radius:6px;text-decoration:none;display:inline-flex;align-items:center;font-weight:500;font-size:15px;color:var(--paper);background:rgba(12,28,54,.62)}
+.tbtn svg+span{margin-left:9px}.tbtn:hover{background:rgba(12,28,54,.85)}
+.dark{color:var(--ink)}
 
-:root {
-  --paper:  #EDEAE3;
-  --card:   #F7F5F0;
-  --ink:    #24211C;
-  --rust:   #B5573C;
-  --slate:  #3E5C6B;
-  --ochre:  #C99B3F;
-  --moss:   #6E7F63;
-  --line:   #24211C;
-  --grey:   #8B857C;
-}
+.stop{position:relative;height:100vh;height:100svh;min-height:600px;display:flex;align-items:center;padding:96px var(--pad) 40px}
+.card{width:min(440px,34vw);will-change:opacity}
+h1,h2{font-family:var(--disp);font-weight:400;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(50px,5.9vw,92px)}
+h2{font-size:clamp(46px,4.9vw,72px)}
+h1 span,h2 span{white-space:nowrap}
+@media (min-width:900px) and (min-aspect-ratio:95/100){.dk{color:var(--ink)}}
+.en{font-family:var(--disp);font-size:clamp(20px,1.7vw,26px);line-height:1.2;margin-top:10px;opacity:.86}
+.desc{margin-top:16px;max-width:23em;text-wrap:pretty}
+.acts{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:26px}
+.go{min-height:56px;padding:0 28px;border-radius:6px;background:var(--lamp);color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;display:inline-flex;align-items:center;transition:background .2s,transform .2s}
+.go:hover{background:#FFDF9B}.go:active{transform:scale(.98)}
+.film{display:flex;align-items:center;gap:14px;text-decoration:none;width:min(100%,340px);line-height:1.5;font-size:15px}
+.film .th{position:relative;flex:none;width:132px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#33476a}
+.film img{width:100%;height:100%;object-fit:cover;display:block}
+.film svg{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px}
+.film b{font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.film:hover b{text-decoration-thickness:2px}
 
-html, body { height: 100%; }
+.list{list-style:none;margin-top:26px;border-top:1px solid currentColor}
+.list li{border-bottom:1px solid currentColor}
+.list a,.list button{display:flex;align-items:baseline;gap:16px;width:100%;min-height:46px;padding:9px 2px;text-decoration:none;text-align:left;font-weight:500;line-height:1.6}
+.list i{font:400 22px/1 var(--disp);width:3.2em;flex:none}
+.list a:hover,.list button:hover{background:rgba(255,255,255,.22)}
 
-body {
-  font-family: 'Poppins', 'Noto Sans TC', sans-serif;
-  min-height: 100vh;
-  background: var(--paper);
-  display: flex; align-items: center; justify-content: center;
-  padding: clamp(24px, 6vw, 48px) clamp(14px, 4vw, 24px) clamp(40px, 8vw, 64px);
-  -webkit-font-smoothing: antialiased;
-}
+.rule{position:fixed;z-index:4;right:26px;top:16vh;bottom:16vh;width:56px;transition:color .5s}
+.rule::before{content:"";position:absolute;right:0;top:0;bottom:0;width:2px;background:currentColor;opacity:.55}
+.rule a{position:absolute;right:0;height:28px;margin-top:-14px;display:flex;align-items:center;gap:8px;text-decoration:none;font:400 18px/1 var(--disp);white-space:nowrap}
+.rule a::after{content:"";width:12px;height:2px;background:currentColor;transition:width .3s}
+.rule a span{opacity:0;transition:opacity .25s}
+.rule a:hover span,.rule a:focus-visible span,.rule a[aria-current] span{opacity:1}
+.rule a[aria-current]::after{width:26px;height:4px}
 
-/* subtle grid texture */
-body::before {
-  content:''; position: fixed; inset: 0; z-index: 0;
-  background-image:
-    linear-gradient(rgba(26,26,24,0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(26,26,24,0.028) 1px, transparent 1px);
-  background-size: 28px 28px;
-  pointer-events: none;
-}
+.end .list{margin-top:30px}
+.foot{position:absolute;left:var(--pad);bottom:22px;font-size:14px}
 
-.wrap {
-  position: relative; z-index: 1;
-  width: 100%; max-width: min(380px, 100%);
-  border: 2px solid var(--line);
-  background: var(--card);
-  animation: rise 0.5s cubic-bezier(.22,.9,.36,1) both;
-}
-@keyframes rise {
-  from { opacity:0; transform:translateY(16px); }
-  to   { opacity:1; transform:translateY(0); }
-}
+dialog{border:0;padding:0;color:var(--ink);background:var(--paper);width:min(460px,100vw);max-width:none;max-height:92svh;margin:auto;border-radius:10px;overflow:auto}
+dialog::backdrop{background:rgba(5,14,34,.66)}
+dialog[open]{animation:up .32s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.dh{position:relative;height:132px;overflow:hidden;color:var(--paper);display:flex;align-items:flex-end;padding:0 24px 14px;background-size:cover;background-position:center 100%}
+.db h3{font:400 36px/1.15 var(--disp);margin-bottom:8px;outline:0}
+.dir h4{font-weight:700;font-size:15px;margin-top:22px}.dir .list{margin-top:6px;display:block}.dir .list li,.dir .list{border-color:#C9CFDA}.dir .list a{background:none;padding:9px 2px;min-height:48px;font-size:16px;border-radius:0}.dir .list i{width:3em;font-size:22px}.dir .list li{border-bottom:1px solid #C9CFDA}.dir .list a:hover{background:#FFF1CF}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:rgba(12,28,54,.72);color:#fff;display:grid;place-items:center}
+.db{padding:20px 24px 28px}
+.db p{font-size:15.5px}
+.f{display:block;margin-top:16px;font-weight:500;font-size:15px}
+.f input,.f textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid #7C879B;border-radius:6px;background:#fff;font-size:16px;font-weight:400}
+.f textarea{min-height:84px;resize:vertical;line-height:1.6}
+.f input:focus,.f textarea:focus{outline:3px solid #8CC4E6;border-color:#145F86}
+.f .bad{border-color:#B3261E}
+.err{color:#B3261E;font-size:14.5px;font-weight:400;margin-top:5px;display:block}
+.db .go{width:100%;justify-content:center;margin-top:20px}.db .go:disabled{opacity:.6;cursor:wait}
+.note{margin-top:12px;font-size:14px!important;color:#4A5872}
+.done h4{font:400 30px/1.2 var(--disp);margin-bottom:8px}
+[hidden]{display:none!important}
 
-/* ── HEADER BAND ── */
-.band {
-  display: flex; height: 10px;
-  border-bottom: 2px solid var(--line);
+@media (min-width:900px) and (max-height:760px){h1{font-size:clamp(44px,4.6vw,62px)}.stop{padding:84px var(--pad) 24px;min-height:560px}#home .list{margin-top:16px}#home .list a,#home .list button{min-height:40px;padding:5px 2px}.dh{height:96px}}
+@media (max-width:899px),(max-aspect-ratio:95/100){
+  .stop{align-items:flex-end;padding:0 24px max(26px,env(safe-area-inset-bottom));min-height:620px}
+  .card,.end .card{width:100%;max-width:520px;margin:0 auto;height:43svh;min-height:280px;display:flex;flex-direction:column}
+  .stop,.dark-ok{color:var(--paper)}
+  h1{font-size:clamp(40px,11.4vw,60px)}h2{font-size:clamp(42px,12vw,60px)}
+  .en{display:none}
+  .desc{margin-top:10px;font-size:15.5px;line-height:1.65;max-width:none}
+  .acts{margin-top:auto;gap:14px;align-items:stretch;flex-direction:column}
+  .go{justify-content:center}.film{width:100%}.film .th{width:104px}
+  .rule{display:none}
+  .list{margin-top:auto;border-top:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .list li{border:0}.list a,.list button{min-height:48px;padding:0 12px;align-items:center;gap:10px;background:rgba(6,20,44,.5);border-radius:6px;font-size:15px}
+  .list i{width:auto;font-size:20px}.list i:empty{display:none}
+  #home .desc{font-size:15px}
+  .foot{position:static;margin-top:14px;font-size:13.5px}
+  dialog{margin:auto auto 0;border-radius:14px 14px 0 0}
+  .me{gap:9px;font-size:20px}.me img{width:40px;height:40px}.top{gap:8px}.tbtn{padding:0 13px}.yt span{display:none}
 }
-.band span { flex: 1; }
-.band .b1 { background: var(--rust); }
-.band .b2 { background: var(--ochre); }
-.band .b3 { background: var(--slate); }
-.band .b4 { background: var(--moss); }
-
-/* ── PROFILE ── */
-.profile {
-  padding: clamp(20px, 5vw, 28px) clamp(18px, 5vw, 24px) clamp(18px, 4.5vw, 24px);
-  border-bottom: 2px solid var(--line);
-  display: flex; gap: 16px; align-items: center;
-}
-.avatar {
-  width: clamp(56px, 15vw, 68px); height: clamp(56px, 15vw, 68px); flex-shrink: 0;
-  border: 2px solid var(--line);
-  overflow: hidden; border-radius: 0;
-}
-.avatar img, .avatar svg { width:100%; height:100%; object-fit:cover; display:block; }
-
-.p-text {}
-.p-name {
-  font-family: 'Poppins', sans-serif;
-  font-size: clamp(17px, 4.6vw, 21px); font-weight: 800;
-  letter-spacing: -0.03em; color: var(--ink);
-  line-height: 1.1; text-transform: uppercase;
-}
-.p-bio {
-  font-family: 'Noto Sans TC', sans-serif;
-  font-size: clamp(11px, 2.9vw, 12.5px); font-weight: 300;
-  color: var(--grey); line-height: 1.6; margin-top: 7px;
-}
-
-
-/* ── LINK ROWS ── */
-.rows { }
-
-.row {
-  display: flex; align-items: stretch;
-  border: none;
-  border-bottom: 2px solid var(--line);
-  text-decoration: none;
-  cursor: pointer;
-  background: transparent;
-  width: 100%;
-  padding: 0;
-  margin: 0;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  appearance: none;
-  -webkit-appearance: none;
-  box-sizing: border-box;
-  transition: background 0.14s;
-}
-.row:last-child { border-bottom: none; }
-.row:hover { background: rgba(26,26,24,0.045); }
-.row:active { background: rgba(26,26,24,0.09); }
-
-.row-swatch {
-  width: clamp(40px, 11vw, 48px); flex-shrink: 0;
-  border-right: 2px solid var(--line);
-  display: flex; align-items: center; justify-content: center;
-}
-.sw-red    { background: var(--rust); }
-.sw-blue   { background: var(--slate); }
-.sw-yellow { background: var(--ochre); }
-.sw-sage   { background: var(--moss); }
-.sw-ink    { background: var(--ink); }
-
-.row-swatch svg { width: 16px; height: 16px; }
-
-.row-main {
-  flex: 1; padding: clamp(12px, 3.4vw, 16px) clamp(13px, 3.6vw, 18px); min-width: 0;
-  display: flex; flex-direction: column; justify-content: center;
-  text-align: left;
-}
-.row-title {
-  font-family: 'Noto Sans TC', sans-serif;
-  font-size: clamp(12.5px, 3.4vw, 14.5px); font-weight: 500;
-  color: var(--ink); letter-spacing: 0.01em; line-height: 1.3;
-}
-.row-sub {
-  font-family: 'Poppins', sans-serif;
-  font-size: clamp(8.5px, 2.2vw, 9.5px); font-weight: 500; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--grey); margin-top: 3px;
-}
-
-.row-arrow {
-  width: clamp(38px, 10vw, 44px); flex-shrink: 0;
-  border-left: 2px solid var(--line);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 14px; color: var(--ink);
-  transition: transform 0.16s;
-}
-.row:hover .row-arrow { transform: translateX(2px); }
-
-/* ── FOOTER ── */
-.foot {
-  border-top: 2px solid var(--line);
-  padding: 13px 24px;
-  display: flex; align-items: center; justify-content: space-between;
-  font-size: 9px; font-weight: 500;
-  letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--grey);
-  background: #EDEAE3;
-}
-.foot-dots { display: flex; gap: 4px; }
-.foot-dots i { width: 7px; height: 7px; display: block; border: 1px solid var(--line); }
-.fd1 { background: var(--rust); }
-.fd2 { background: var(--ochre); }
-.fd3 { background: var(--slate); }
-
-/* ══ MODAL ══ */
-.modal-overlay {
-  display: none; position: fixed; inset: 0; z-index: 200;
-  background: rgba(26,26,24,0.45);
-  align-items: flex-end; justify-content: center;
-}
-.modal-overlay.open { display: flex; }
-
-.modal-sheet {
-  width: 100%; max-width: 460px;
-  background: #F7F5F0;
-  border: 2px solid var(--line);
-  border-bottom: none;
-  max-height: 92svh; overflow-y: auto;
-  animation: sheetUp 0.28s cubic-bezier(.22,.9,.36,1) both;
-}
-@keyframes sheetUp { from { transform:translateY(100%); } to { transform:translateY(0); } }
-
-.sheet-band { display:flex; height:8px; border-bottom:2px solid var(--line); }
-.sheet-band span { flex:1; }
-
-.sheet-header {
-  padding: 16px 22px 14px;
-  border-bottom: 2px solid var(--line);
-  display: flex; align-items: center; justify-content: space-between;
-}
-.sheet-title {
-  font-family: 'Noto Sans TC', sans-serif;
-  font-size: clamp(15px, 4vw, 18px); font-weight: 700; color: var(--ink);
-  letter-spacing: 0.01em;
-}
-.sheet-close {
-  width: 28px; height: 28px;
-  background: transparent; border: 2px solid var(--line);
-  color: var(--ink); font-size: 14px; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  transition: background 0.14s; font-family: 'Poppins', sans-serif;
-  line-height: 1;
-}
-.sheet-close:hover { background: var(--ink); color: #F7F5F0; }
-
-.sheet-body { padding: clamp(18px,4.5vw,24px) clamp(18px,4.5vw,24px) clamp(36px,8vw,48px); }
-
-.form-desc {
-  font-family: 'Noto Sans TC', sans-serif;
-  font-size: 12.5px; font-weight: 300; color: var(--grey);
-  line-height: 1.72; margin-bottom: 20px;
-  border-left: 3px solid var(--ink); padding-left: 12px;
-}
-.form-row { margin-bottom: 13px; }
-.form-label {
-  font-family: 'Poppins', sans-serif;
-  font-size: 9px; font-weight: 700; letter-spacing: 0.16em;
-  text-transform: uppercase; color: var(--ink);
-  display: block; margin-bottom: 6px;
-}
-.form-input {
-  width: 100%; padding: clamp(11px,3vw,13px) clamp(12px,3.2vw,15px);
-  border: 2px solid var(--line);
-  background: #fff;
-  font-family: 'Noto Sans TC', sans-serif;
-  font-size: clamp(14px, 3.6vw, 15px); font-weight: 400;
-  color: var(--ink); outline: none;
-  border-radius: 0; appearance: none;
-  transition: border-color 0.14s;
-}
-.form-input:focus { border-color: var(--slate); }
-.form-input::placeholder { color: rgba(26,26,24,0.22); }
-textarea.form-input { resize: vertical; min-height: 78px; line-height: 1.6; }
-
-.submit-btn {
-  width: 100%; margin-top: 10px;
-  background: var(--ink); color: #F7F5F0;
-  border: 2px solid var(--line); padding: 13px;
-  font-family: 'Poppins', sans-serif;
-  font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
-  text-transform: uppercase;
-  cursor: pointer; border-radius: 0;
-  transition: background 0.14s, color 0.14s;
-}
-.submit-btn:hover { background: var(--rust); border-color: var(--rust); }
-.submit-btn:disabled { opacity: 0.3; cursor: not-allowed; }
-
-.form-note {
-  font-family: 'Noto Sans TC', sans-serif;
-  font-size: 11px; color: var(--grey); margin-top: 10px;
-  text-align: center; line-height: 1.6; font-weight: 300;
-}
-
-.sheet-success {
-  display: none; margin-top: 16px; padding: 18px;
-  border: 2px solid var(--line);
-  background: rgba(122,155,126,0.10);
-}
-.s-icon { font-size: 22px; display:block; margin-bottom:9px; }
-.s-title {
-  font-family: 'Noto Sans TC', sans-serif;
-  font-size: 15px; font-weight: 700; color: var(--ink);
-  display:block; margin-bottom:8px;
-}
-.s-body {
-  font-family: 'Noto Sans TC', sans-serif;
-  font-size: 12.5px; color: var(--grey); margin-bottom:12px;
-  font-weight:300; line-height:1.72;
-}
-.s-yt-btn {
-  display: flex; align-items: center; justify-content: space-between;
-  width: 100%; padding: 11px 15px;
-  background: var(--rust); border: 2px solid var(--line);
-  color: #F7F5F0; font-family: 'Poppins', sans-serif;
-  font-size: 11px; font-weight: 700; text-decoration: none;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  transition: background 0.14s;
-}
-.s-yt-btn:hover { background: #96432E; }
-.s-note {
-  font-family: 'Noto Sans TC', sans-serif;
-  font-size: 10.5px; color: var(--grey);
-  margin-top:10px; text-align:center; line-height:1.5; font-weight:300;
-}
-.sheet-error {
-  display: none; margin-top:10px; padding:11px 14px;
-  border: 2px solid var(--rust); background: rgba(214,73,51,0.08);
-  font-family: 'Noto Sans TC', sans-serif;
-  font-size:12px; color: var(--rust);
-}
-
-/* ── RWD ── */
-@media (max-width: 360px) {
-  .p-name { letter-spacing: -0.02em; }
-  .row-sub { letter-spacing: 0.10em; }
-  .foot { padding: 12px 16px; font-size: 8.5px; letter-spacing: 0.14em; }
-}
-@media (min-width: 481px) {
-  .wrap { max-width: 400px; }
-}
-@media (hover: none) {
-  .row:hover { background: transparent; }
-  .row:active { background: rgba(36,33,28,0.08); }
-}
+@media (max-width:899px) and (max-height:720px){#home .desc{display:none}h1{font-size:40px}.stop .film .th{width:84px}.acts{gap:10px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<div class="wrap">
-
-  <!-- COLOR BAND -->
-  <div class="band">
-    <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span>
-  </div>
-
-  <!-- PROFILE -->
-  <div class="profile">
-    <div class="avatar">
-      <img src="https://yt3.googleusercontent.com/c0PfYv45N-hiB1GGmtlB0oc2f8qPB7i2OMU018Un5zVu0ZyFPvu2X6gCO6itzygg9kUZNONIiw=s160-c-k-c0x00ffffff-no-rj" alt="Ocean & Yvonne" />
-    </div>
-    <div class="p-text">
-      <div class="p-name">Ocean &amp;<br>Yvonne</div>
-      <div class="p-bio">收集旅途中的不期而遇，<br>與那些剛好很好吃的蔬食日常</div>
-    </div>
-  </div>
-
-  <!-- ROWS（攻略按鈕由 Google 試算表自動產生，放在 YouTube 和留言之間） -->
-  <div class="rows">
-
-    <a href="https://www.youtube.com/@YvonneandOcean" target="_blank" class="row">
-      <div class="row-swatch sw-red">
-        <svg viewBox="0 0 24 18" fill="none"><path d="M9.6 12l5.8-3.5L9.6 5v7z" fill="#F7F5F0"/><rect x="1" y="1" width="22" height="16" rx="3" stroke="#F7F5F0" stroke-width="1.6"/></svg>
-      </div>
-      <div class="row-main">
-        <div class="row-title">YouTube 頻道</div>
-        <div class="row-sub">Subscribe</div>
-      </div>
-      <div class="row-arrow">↗</div>
-    </a>
-
-    <button class="row" onclick="openSheet('contact')">
-      <div class="row-swatch" style="background:#F7F5F0">
-        <svg viewBox="0 0 24 20" fill="none"><rect x="2" y="2" width="20" height="16" stroke="#24211C" stroke-width="1.8"/><path d="M2 4l10 7 10-7" stroke="#24211C" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </div>
-      <div class="row-main">
-        <div class="row-title">留言給我們</div>
-        <div class="row-sub">Contact</div>
-      </div>
-      <div class="row-arrow">→</div>
-    </button>
-
-  </div>
-
-  <!-- FOOTER -->
-  <div class="foot">
-    <span>© 2026 O&amp;Y</span>
-    <span class="foot-dots"><i class="fd1"></i><i class="fd2"></i><i class="fd3"></i></span>
-  </div>
-
-</div>
-
-<!-- MODAL -->
-<div class="modal-overlay" id="modalOverlay" onclick="overlayClick(event)">
-  <div class="modal-sheet">
-    <div class="sheet-band">
-      <span style="background:#B5573C"></span><span style="background:#C99B3F"></span>
-      <span style="background:#3E5C6B"></span><span style="background:#6E7F63"></span>
-    </div>
-    <div class="sheet-header">
-      <div class="sheet-title" id="sheetTitle"></div>
-      <button class="sheet-close" onclick="closeSheet()">✕</button>
-    </div>
-    <div class="sheet-body" id="sheetBody"></div>
-  </div>
-</div>
-
+<canvas id="sky" aria-hidden="true"></canvas>
+<header class="top" id="top">
+  <a class="me" href="#home"><img src="https://yt3.googleusercontent.com/c0PfYv45N-hiB1GGmtlB0oc2f8qPB7i2OMU018Un5zVu0ZyFPvu2X6gCO6itzygg9kUZNONIiw=s160-c-k-c0x00ffffff-no-rj" alt=""><span>Ocean &amp; Yvonne</span></a>
+  <a class="tbtn yt" href="https://www.youtube.com/@OceanandYvonne" target="_blank" rel="noopener" aria-label="YouTube 頻道"><svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><rect width="24" height="18" rx="5" fill="currentColor"/><path d="M9.700 5v8l6.600-4z" fill="#12233F"/></svg><span>訂閱頻道</span></a>
+  <button class="tbtn" id="allBtn" type="button">全部攻略</button>
+</header>
+<nav class="rule" id="rule" aria-label="依緯度前往"></nav>
+<main id="main"></main>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dh" id="dlgH"><button class="x" type="button" id="dlgX" aria-label="關閉"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div><div class="db"><h3 id="dlgT" tabindex="-1"></h3><div id="dlgB"></div></div></dialog>
 <script>
-const CONTACT_URL = "https://script.google.com/macros/s/AKfycbzWwtTkl-BvP8DUinm9R92WEx9yoPNG8iZRUgiTXe0WZYMEK_FAvXkpYPXohLFeot19/exec";
-
-// 攻略的表單設定由 Google 試算表自動加入，這裡只保留「留言給我們」
-const FORMS = {
-  contact:    { title:'留言給我們',     guide:'留言',        desc:'合作邀請、旅遊問題、或任何想說的話都歡迎。',                              msgRequired:true,  submitLabel:'送出留言' }
-};
-
-function buildSuccess(type) {
-  const yt = 'https://www.youtube.com/@YvonneandOcean';
-  if (type === 'contact') {
-    return `<span class="s-icon">✉</span><span class="s-title">留言已送出</span><p class="s-body">感謝你的訊息，我們看到後會盡快回覆。</p><a href="${yt}" target="_blank" class="s-yt-btn">前往 YouTube 頻道 <span>↗</span></a>`;
+/* 插畫場景：全部用程式畫成 SVG，再交給 WebGL 做水面倒影與光線。畫布 1600×800，y=800 是水平線。 */
+var SCENES = (function () {
+  function R(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  var f=function(n){return n.toFixed(1);};
+  function P(pts,fill,x){return '<path d="M'+pts.map(function(p){return f(p[0])+' '+f(p[1]);}).join('L')+'Z" fill="'+fill+'"'+(x||'')+'/>';}
+  function box(x,y,w,h,c,x2){return '<rect x="'+f(x)+'" y="'+f(y)+'" width="'+f(w)+'" height="'+f(h)+'" fill="'+c+'"'+(x2||'')+'/>';}
+  function line(x1,y1,x2,y2,c,w){return '<path d="M'+f(x1)+' '+f(y1)+'L'+f(x2)+' '+f(y2)+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linecap="round"/>';}
+  function edge(a,b,n,rough,r){var o=[];for(var i=0;i<=n;i++){var t=i/n,j=(i&&i<n)?1:0;o.push([a[0]+(b[0]-a[0])*t+(r()-.5)*rough*j,a[1]+(b[1]-a[1])*Math.pow(t,.92)+(r()-.5)*rough*.7*j]);}return o;}
+  /* 一座山：受光面 + 背光面 + 雪線 */
+  function mt(px,py,wl,wr,lit,shade,snow,snowS,depth,seed,rough){
+    var r=R(seed),n=9;rough=rough==null?26:rough;
+    var L=edge([px,py],[px-wl,802],n,rough,r),S=edge([px,py],[px+(wr-wl)*.22+18,802],n,rough*1.3,r),D=edge([px,py],[px+wr,802],n,rough,r);
+    var s=P(L.concat(S.slice().reverse()),lit)+P(S.concat(D.slice().reverse()),shade);
+    function cap(A,B,c,k){var m=Math.max(2,Math.round(n*k)),top=A.slice(0,m+1),bot=[],q=5;
+      for(var i=0;i<=q;i++){var t=i/q,a=A[m],b=B[m],lift=(i%2?-.42:.1)*(a[1]-py)*(0.6+r()*.6);bot.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t+lift]);}
+      return P(top.concat(bot,B.slice(0,m+1).reverse()),c);}
+    if(snow)s+=cap(L,S,snow,depth)+cap(S,D,snowS,depth*.9);
+    return s;
   }
-  return `<span class="s-icon">📬</span><span class="s-title">最後一步</span><p class="s-body">我們收到你的申請了。請到 YouTube 頻道任一支影片下方留言「<strong style="color:#B5573C;">我要攻略</strong>」，我們看到後就會把攻略寄給你。</p><a href="${yt}" target="_blank" class="s-yt-btn">前往 YouTube 留言 <span>↗</span></a><p class="s-note">留言讓我們確認你有在追蹤，也方便找到你。</p>`;
-}
+  function range(x0,x1,h,c,seed,amp){var r=R(seed),p=[[x0,802]],n=26;for(var i=1;i<n;i++){var t=i/n,e=Math.sin(Math.PI*t);p.push([x0+(x1-x0)*t,802-h*Math.pow(e,.6)*(1-amp+amp*r()*1.6)]);}p.push([x1,802]);return P(p,c);}
+  function wins(x,y,w,h,cols,rows,r,on,off,p,ww,hh){var s='',cw=w/cols,rh=h/rows;ww=ww||.42;hh=hh||.56;for(var i=0;i<cols;i++)for(var j=0;j<rows;j++)s+=box(x+cw*(i+.5-ww/2),y+rh*(j+.5-hh/2),cw*ww,rh*hh,r()<p?on:off);return s;}
+  function shadeR(x,y,w,h){return box(x+w*.0,y,w,h,'#0b1030',' opacity=".12"');}
+  /* 斜頂街屋 */
+  function house(x,w,h,wall,roof,r,o){o=o||{};var y=800-h-(o.b||0),rh=o.rh||w*.55,s='';
+    if(o.step){var k=5,p=[[x,y]];for(var i=0;i<k;i++){p.push([x+w/2*(i/k),y-rh*((i+1)/k)]);p.push([x+w/2*((i+1)/k),y-rh*((i+1)/k)]);}for(i=k-1;i>=0;i--){p.push([x+w-w/2*((i+1)/k),y-rh*((i+1)/k)]);p.push([x+w-w/2*(i/k),y-rh*((i+1)/k)]);}p.push([x+w,y]);s+=P(p,wall);}
+    else if(o.man){s+=P([[x-2,y],[x+w*.09,y-rh*.8],[x+w*.91,y-rh*.8],[x+w+2,y]],roof);for(i=0;i<(o.d||2);i++){var dx=x+w*((i+.5)/(o.d||2))-w*.075;s+=box(dx,y-rh*.62,w*.15,rh*.5,wall)+box(dx+w*.035,y-rh*.52,w*.08,rh*.34,r()<.6?'#FFD98A':'#33415f');}}
+    else s+=P([[x-3,y+1],[x+w/2,y-rh],[x+w+3,y+1]],roof);
+    s+=box(x,y,w,h+(o.b||0),wall)+wins(x+w*.06,y+h*.03,w*.88,h*.78,o.c||3,o.r||4,r,o.on||'#FFDC93',o.off||'#2C3654',o.p==null?.5:o.p);
+    s+=box(x+w-w*.05,y,w*.05,h+(o.b||0),'#0b1030',' opacity=".18"');
+    return s;}
+  function cloud(x,y,s,c,o){return '<g transform="translate('+x+' '+y+') scale('+s+')" fill="'+c+'" opacity="'+o+'"><path d="M0 0h260a26 26 0 0 0 0-52h-24a44 44 0 0 0-82-22a34 34 0 0 0-56 14a30 30 0 0 0-46 10h-46a25 25 0 0 0 0 50z"/></g>';}
+  function boat(x,s,hull,mast){return '<g transform="translate('+x+' 800) scale('+s+')"><path d="M-92 -26C-60 -18 50 -18 96 -34L80 2H-74Z" fill="'+hull+'"/><path d="M-92 -26C-60 -18 50 -18 96 -34L94 -28C50 -12 -60 -12 -90 -20Z" fill="#F4E3C3"/><path d="M-30 -20V-250M36 -20V-214M-30 -250L-92 -26M-30 -250L36 -20M36 -214L96 -34M36 -214L-30 -30M-58 -190H0M10 -160H62" stroke="'+mast+'" stroke-width="3.4" fill="none"/><path d="M-60 -188q30 12 58 0v14q-28 10 -58 0zM12 -158q24 10 48 0v12q-24 9 -48 0z" fill="#EADBC0"/></g>';}
+  function tree(x,h,c){return P([[x,800-h],[x+h*.2,800],[x-h*.2,800]],c);}
+  function quay(x0,x1,h,c,c2){return P([[x0,802],[x0+14,800-h],[x1-14,800-h],[x1,802]],c)+box(x0+14,800-h,x1-x0-28,5,c2);}
+  function rocks(x0,x1,h,c,c2,seed){var r=R(seed),s='',x=x0;while(x<x1){var t=(x-x0)/(x1-x0),e=Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,t))),.5),w=50+r()*90,hh=(h*.35+r()*h*.65)*e+6;s+=P([[x-w*.6,802],[x-w*.32,802-hh*.7],[x-w*.02,802-hh],[x+w*.1,802]],c)+P([[x-w*.02,802-hh],[x+w*.38,802-hh*.62],[x+w*.62,802],[x+w*.1,802]],c2);x+=w*.55;}return s;}
 
-function buildForm(type) {
-  const f = FORMS[type];
-  let h = `<p class="form-desc">${f.desc}</p>`;
-  h += `<div class="form-row"><label class="form-label">名字 / Name</label><input class="form-input" type="text" id="f_name" placeholder="Yvonne"/></div>`;
-  h += `<div class="form-row"><label class="form-label">Email *</label><input class="form-input" type="email" id="f_email" placeholder="your@email.com"/></div>`;
-  const ml = f.msgRequired ? '留言內容 *' : '想問的問題（選填）';
-  h += `<div class="form-row"><label class="form-label">${ml}</label><textarea class="form-input" id="f_msg" placeholder="有什麼想問的都可以寫在這裡…" style="min-height:${f.msgRequired?'110px':'72px'}"></textarea></div>`;
-  h += `<button class="submit-btn" id="sheetSubmitBtn" onclick="submitSheet('${type}')">${f.submitLabel}</button>`;
-  if (type !== 'contact') h += `<p class="form-note">送出後到 YouTube 影片留言「我要攻略」，我們看到就寄</p>`;
-  h += `<div class="sheet-success" id="sheetSuccess">${buildSuccess(type)}</div>`;
-  h += `<div class="sheet-error" id="sheetError">出了點問題，請稍後再試。</div>`;
-  return h;
-}
+  var S={};
+  /* 富貴角：台灣本島最北端 */
+  S.taiwan=function(){var far=range(60,1540,190,'#8FC0C6',3,.5)+range(230,1500,130,'#5FA3A6',8,.55)+cloud(250,600,1,'#fff',.85)+cloud(1050,640,1.2,'#fff',.7);
+    var r=R(4),n=range(420,1330,74,'#2F7D6B',21,.35)+range(520,1240,48,'#1F6459',5,.3)+rocks(380,1370,30,'#37505A','#22383F',9);
+    var x=860,s='';/* 燈塔黑白相間 */
+    var b=742,h=250,w0=46,w1=32;for(var i=0;i<6;i++){var a=i/6,c=(i+1)/6;s+=P([[x-w0+(w0-w1)*a,b-h*a],[x+w0-(w0-w1)*a,b-h*a],[x+w0-(w0-w1)*c,b-h*c],[x-w0+(w0-w1)*c,b-h*c]],i%2?'#1C2A3A':'#FBF6EA');}
+    s+=P([[x+8,b],[x+w0,b],[x+w1,b-h],[x+6,b-h]],'#0b2030',' opacity=".2"');
+    s+=box(x-42,b-h-10,84,10,'#1C2A3A')+box(x-24,b-h-50,48,40,'#FFE9A8')+line(x-24,b-h-50,x-24,b-h-10,'#1C2A3A',4)+line(x,b-h-50,x,b-h-10,'#1C2A3A',3)+line(x+24,b-h-50,x+24,b-h-10,'#1C2A3A',4)+'<path d="M'+(x-30)+' '+(b-h-50)+'a30 28 0 0 1 60 0z" fill="#D9533B"/>'+line(x,b-h-78,x,b-h-98,'#1C2A3A',4);
+    n+=box(x+48,b-44,130,46,'#FBF6EA')+box(x+44,b-52,138,10,'#1C2A3A')+wins(x+56,b-38,110,30,4,1,r,'#5C7C8C','#5C7C8C',1,.36,.7);
+    for(i=0;i<9;i++)n+=tree(560+i*30+r()*14-(i>4?0:0),40+r()*26+52,'#1B5A4C');
+    return [far,n+s];};
+  /* 鎌倉：富士山、江之島、江之電 */
+  S.kamakura=function(){
+    var L=[[330,802],[470,730],[600,640],[690,556],[746,490],[768,478],[800,484],[832,476],[856,490],[912,556],[1004,640],[1140,730],[1290,802]];
+    var far=P(L,'#8A5F8C')+P([[690,556],[746,490],[768,478],[800,484],[832,476],[856,490],[912,556],[880,586],[858,560],[836,604],[806,566],[780,612],[752,566],[728,592]],'#FFE8DC')+P([[832,476],[856,490],[912,556],[880,586],[858,560],[836,604],[818,540]],'#E9B7B4')+range(120,1480,56,'#7A4F7E',14,.4);
+    var g='#4A3563',n='<path d="M900 802C930 720 980 676 1050 672C1120 640 1200 650 1240 700C1290 720 1330 770 1346 802Z" fill="'+g+'"/>'+rocks(900,1350,20,'#5a4070','#3d2b55',6);
+    var r=R(2);for(var i=0;i<26;i++){var tx=945+i*14;n+='<circle cx="'+tx+'" cy="'+f(724-46*Math.sin((i+1)/27*Math.PI)+r()*16)+'" r="'+f(15+r()*12)+'" fill="'+(i%3?'#43305c':'#523a6a')+'"/>';}
+    /* 展望燈塔 */
+    n+=P([[1096,664],[1112,664],[1108,520],[1100,520]],'#F6DCC8')+line(1090,668,1106,530,'#F6DCC8',3)+line(1118,668,1102,530,'#F6DCC8',3)+P([[1080,524],[1128,524],[1120,492],[1088,492]],'#F6DCC8')+box(1090,499,28,16,'#FFC76B')+line(1104,492,1104,456,'#F6DCC8',4);
+    /* 路堤與電車 */
+    n+=P([[300,802],[330,764],[940,764],[1000,802]],'#5B3B57')+box(326,758,618,8,'#3A2744');
+    for(i=0;i<7;i++)n+=line(350+i*96,758,350+i*96,612,'#3A2744',5)+line(338+i*96,622,362+i*96,622,'#3A2744',4);
+    n+=line(320,616,960,616,'#3A2744',2.4);
+    function car(x){var s='<path d="M'+x+' 748V664q0-14 14-14h222q14 0 14 14v84z" fill="#2F7A5E"/>'+box(x,664,250,42,'#F3E3B6')+box(x,742,250,8,'#1d3d38');for(var k=0;k<6;k++)s+='<rect x="'+(x+14+k*38)+'" y="668" width="30" height="32" rx="3" fill="#FFF3C9"/>';s+=box(x+120,664,24,80,'#27684f')+box(x+124,670,16,30,'#FFF3C9');s+='<circle cx="'+(x+44)+'" cy="754" r="9" fill="#241a33"/><circle cx="'+(x+76)+'" cy="754" r="9" fill="#241a33"/><circle cx="'+(x+174)+'" cy="754" r="9" fill="#241a33"/><circle cx="'+(x+206)+'" cy="754" r="9" fill="#241a33"/>'+box(x+20,644,60,7,'#1d3d38')+box(x+150,644,70,7,'#1d3d38');return s;}
+    n+=car(420)+car(676)+line(560,644,590,620,'#241a33',3)+line(590,620,560,644,'#241a33',3)+line(620,644,590,620,'#241a33',3);
+    /* 平交道 */
+    n+=line(980,800,980,640,'#2b1f3a',8)+'<g transform="translate(980 662)"><path d="M-34-20L34 20M34-20L-34 20" stroke="#FFD24A" stroke-width="12"/><path d="M-20-12L-8-5M8 5L20 12M20-12L8-5M-8 5L-20 12" stroke="#2b1f3a" stroke-width="12"/></g><circle cx="966" cy="706" r="10" fill="#FF4B3A"/><circle cx="994" cy="706" r="10" fill="#6b2b33"/>';
+    return [far,n];};
+  /* 哥本哈根：新港 */
+  S.copenhagen=function(){var r=R(11),c='#565183';
+    var far=range(140,1460,70,c,31,.35);
+    far+=box(560,560,60,240,c)+P([[552,562],[590,500],[628,562]],c)+box(580,420,20,90,c)+P([[574,424],[590,330],[606,424]],c);
+    far+=P([[1010,800],[1010,600],[1070,600],[1070,800]],c)+'<path d="M1014 600h52l-6-26h-40zM1020 574h40l-5-24h-30zM1024 550h32l-5-24h-22zM1029 526h22l-11-66z" fill="'+c+'"/><path d="M1012 598q30 10 56-10M1018 572q26 10 44-10M1024 548q20 8 34-8" stroke="#F3B06B" stroke-width="4" fill="none"/>';
+    var cols=['#C8553D','#E9B44C','#3E6C9A','#E7DCC4','#D97B4A','#8C3B3B','#5E8C7B','#E3A0A0','#D8A23A','#476A94'],x=330,n='',H=[196,232,206,252,214,240,200,226,212,190],W=[86,98,80,104,92,100,84,96,90,86];
+    for(var i=0;i<10;i++){n+=house(x,W[i],H[i],cols[i],i%2?'#9C3F34':'#3B3A5C',r,{man:i%3!==1,d:i%2?2:1,rh:54,c:i%3?4:3,r:5,b:28,p:.55});x+=W[i]+1;}
+    n+=box(326,752,x-322,22,'#2A2B4A');for(i=0;i<15;i++){var ax=340+i*61;n+='<path d="M'+ax+' 752l6-18h42l6 18z" fill="'+['#F4E3C3','#D9533B','#F4E3C3'][i%3]+'"/>'+box(ax+4,753,46,16,'#FFCF7A');}
+    n+=quay(290,1300,28,'#4B4766','#7E7899');
+    n+=boat(470,1,'#7A3E2E','#D9C4A0')+boat(800,1.12,'#27405F','#D9C4A0')+boat(1130,.94,'#8C4A2F','#D9C4A0');
+    return [far,n];};
+  /* 斯德哥爾摩：老城與市政廳 */
+  S.stockholm=function(){var r=R(17),c='#4C4F8C',i;
+    var far=range(120,1480,110,c,41,.35);
+    far+=box(640,560,34,240,c)+P([[634,562],[657,390],[680,562]],c)+box(1010,570,40,230,c)+P([[1004,572],[1030,410],[1056,572]],c)+line(657,390,657,366,c,4)+line(1030,410,1030,384,c,4);
+    var n='',x=640,cols=['#D98C3F','#C4643A','#E5B567','#B9503C','#E8C99A','#CF7A3C','#DDA24E','#A9483C'],W=[84,78,92,80,88,82,90,80],H=[190,214,182,226,198,218,186,170];
+    for(i=0;i<8;i++){n+=house(x,W[i],H[i],cols[i],'#2F3358',r,{step:i%3===1,rh:i%3===1?56:46,c:3,r:5,b:26,p:.6});x+=W[i]+1;}
+    /* 市政廳 */
+    n+=box(330,640,300,140,'#8E3F38')+P([[322,642],[340,606],[624,606],[638,642]],'#3E6E72')+wins(340,652,282,54,11,1,r,'#FFDC93','#3a2340',.7,.4,.8);
+    for(i=0;i<9;i++)n+='<path d="M'+(346+i*32)+' 776v-36a10 10 0 0 1 20 0v36z" fill="'+(i%4?'#FFCB74':'#3a2340')+'"/>';
+    n+=P([[392,780],[400,390],[480,390],[488,780]],'#A44A3F')+P([[446,780],[446,390],[480,390],[488,780]],'#7E3436')+wins(404,420,72,300,2,7,r,'#FFDC93','#4a2340',.5,.2,.44)+box(392,380,96,14,'#5D2A30');
+    n+=box(414,330,52,50,'#3E6E72')+wins(414,334,52,44,3,1,r,'#FFE7A8','#FFE7A8',1,.5,.9)+P([[406,332],[440,296],[474,332]],'#3E6E72')+box(426,270,28,28,'#3E6E72')+P([[422,272],[440,246],[458,272]],'#3E6E72')+line(440,246,440,216,'#F2C14E',4);
+    for(i=-1;i<2;i++)n+='<path d="M'+(433+i*15)+' 214l-3-11 5 4 4-7 4 7 5-4-3 11z" fill="#F2C14E" transform="translate(-2 '+(i?6:-4)+')"/>';
+    n+=quay(280,1350,26,'#3E3F68','#6E70A0');
+    n+='<g transform="translate(860 800)"><path d="M-150-34H150L128 2H-134Z" fill="#F7F2E6"/><path d="M-150-34H150l-5 9H-145z" fill="#2E5FA3"/><path d="M-96-64H100l10 30H-104z" fill="#fff"/><path d="M-50-86H56l8 22H-58z" fill="#EDE6D6"/><rect x="0" y="-112" width="22" height="28" fill="#E9B44C"/></g>';
+    for(i=0;i<9;i++)n+=box(772+i*21,740+4,13,14,'#FFDC93');
+    return [far,n];};
+  /* 冰島：教會山與犀牛岩、黑教堂 */
+  S.iceland=function(){
+    var far=mt(300,640,240,200,'#6F93AE','#4B6D8B','#E9F4F8','#A9C6D8',.5,71)+mt(1330,620,260,220,'#6F93AE','#4B6D8B','#E9F4F8','#A9C6D8',.5,72);
+    /* 教會山 */
+    var L=[[430,802],[500,740],[556,690],[600,600],[640,520],[672,440],[700,398],[716,384]],Rr=[[716,384],[752,412],[790,470],[836,540],[900,612],[968,700],[1050,760],[1130,802]],m=[[716,384],[728,450],[708,520],[744,590],[722,670],[760,740],[748,802]];
+    far+=P(L.concat(m.slice(1)),'#54788F')+P(m.concat(Rr.slice().reverse()),'#33546D');
+    function at(A,y){for(var i=1;i<A.length;i++){var a=A[i-1],b=A[i];if((a[1]-y)*(b[1]-y)<=0)return a[0]+(b[0]-a[0])*(y-a[1])/((b[1]-a[1])||1);}return A[0][0];}
+    var r=R(33);for(var y=410;y<730;y+=17){var a=at(L,y),b=at(m,y),c=at(Rr,y),o=1-(y-400)/420;far+=P([[a+3,y],[b,y+5],[b,y+5+7*o+r()*3],[a+(b-a)*.5,y+3+6*o],[a+3,y+2]],'#F1F8FA',' opacity="'+f(o)+'"')+P([[b,y+5],[c-3,y+9],[b+(c-b)*.5,y+11+4*o],[b,y+9+5*o]],'#A9C9DA',' opacity="'+f(o*.95)+'"');}
+    far+=range(180,1500,34,'#2B4A60',52,.4);
+    /* 犀牛岩 */
+    var n='<path d="M1010 802L1016 740L1004 690L1022 650L1014 610L1040 584L1052 548L1084 540L1104 556L1134 552L1150 580L1174 590L1180 632L1204 660L1200 720L1212 802H1168L1160 742Q1150 716 1132 742L1126 802H1092L1086 750Q1070 728 1056 752L1050 802Z" fill="#233A4C"/><path d="M1104 556L1134 552L1150 580L1174 590L1180 632L1204 660L1200 720L1212 802H1168L1160 742L1148 690L1130 640L1118 600Z" fill="#16293A"/><path d="M1040 584L1052 548L1084 540L1104 556L1134 552L1150 580L1128 574L1112 590L1086 572L1066 592Z" fill="#E9F4F8"/><path d="M1018 650l14-10 6 26-12 14zM1064 610l10-4 4 40-8 10zM1100 620l8 2-2 34-8-4z" fill="#6E8FA3"/>';
+    /* 黑教堂 */
+    n+=P([[470,802],[520,776],[930,772],[1000,802]],'#1E3A44')+P([[470,802],[520,776],[930,772],[1000,802],[930,790],[540,790]],'#D9EAF0',' opacity=".8"');
+    n+=box(640,696,120,80,'#0F1C28')+P([[632,698],[656,652],[744,652],[768,698]],'#1B2D3B')+P([[656,652],[744,652],[741,646],[659,646]],'#E9F4F8')+box(600,672,52,104,'#13222F')+P([[592,674],[626,604],[660,674]],'#1B2D3B')+line(626,604,626,578,'#E9F4F8',4)+line(618,588,634,588,'#E9F4F8',4)+box(616,736,20,40,'#FFD98A')+box(618,690,16,22,'#FFD98A');
+    for(var i=0;i<3;i++)n+=box(668+i*30,716,14,28,'#FFD98A');
+    return [far,n];};
+  /* 羅弗敦：尖峰與紅色漁屋 */
+  S.lofoten=function(){var far='',i,r=R(77),A=[[270,600,210,220],[470,480,260,230],[645,350,280,230],[800,500,230,230],[965,320,260,280],[1140,440,250,240],[1300,570,230,230]];
+    [0,6,1,5,3,2,4].forEach(function(i){var a=A[i];far+=mt(a[0],a[1],a[2],a[3],'#35506E','#1B2F4A','#CFE6EA','#7FA3B5',.42,90+i,30);});
+    var n=rocks(330,1330,44,'#22384C','#14263A',19);
+    function cabin(x,w,h,c,s){var y=742-h,o='';for(var k=0;k<4;k++)o+=line(x+8+k*(w-16)/3,802,x+8+k*(w-16)/3,742,'#0D1A28',5);o+=line(x+8,796,x+w-8,748,'#0D1A28',3)+box(x-8,738,w+16,7,'#C9B48E');
+      o+=box(x,y,w,h,c)+box(x+w*.62,y,w*.38,h,'#0b1030',' opacity=".22"')+P([[x-9,y+4],[x+w*.31,y-h*.62],[x+w*.31+w*.38,y-h*.62],[x+w+9,y+4]],'#16273A')+P([[x+w*.31,y-h*.62],[x+w*.31+w*.38,y-h*.62],[x+w*.31+w*.40,y-h*.5],[x+w*.28,y-h*.5]],'#CFE6EA')+P([[x,y+2],[x+w*.31,y-h*.58],[x+w*.62,y+2]],c);
+      o+=line(x-7,y+4,x+w*.31,y-h*.62,'#F4EDE0',4)+line(x+w*.31,y-h*.62,x+w*.62+4,y+4,'#F4EDE0',4);
+      function wd(a,b,q,t){return box(a-3,b-3,q+6,t+6,'#F4EDE0')+box(a,b,q,t,'#FFCF6E')+line(a+q/2,b,a+q/2,b+t,'#F4EDE0',2.4)+line(a,b+t/2,a+q,b+t/2,'#F4EDE0',2.4);}
+      o+=wd(x+w*.12,y+h*.3,w*.15,h*.36)+wd(x+w*.38,y+h*.3,w*.15,h*.36)+wd(x+w*.25,y-h*.28,w*.12,h*.22)+wd(x+w*.74,y+h*.3,w*.15,h*.36);return o;}
+    n+=cabin(500,130,66,'#B8322B')+cabin(664,150,80,'#C93A2F')+cabin(850,136,68,'#A92C28')+cabin(1022,142,74,'#C2372D')+cabin(1200,92,50,'#B8322B');
+    n+='<g transform="translate(436 800)"><path d="M-56-20Q0-8 60-26L46 2H-44Z" fill="#E8EEF0"/><path d="M-56-20Q0-8 60-26l-2 7Q0-2 -53-13z" fill="#C93A2F"/><rect x="-26" y="-46" width="34" height="28" fill="#F4EDE0"/><rect x="-20" y="-40" width="10" height="11" fill="#FFCF6E"/><path d="M20-20V-84M20-84L58-26" stroke="#CFE6EA" stroke-width="3"/></g>';
+    return [far,n];};
+  /* 斯洛維尼亞：布萊德湖心島、懸崖城堡、朱利安阿爾卑斯山 */
+  S.slovenia=function(){var i,r=R(12),far=mt(330,560,270,250,'#8C6A9A','#6B4C82','#FFE3D8','#D9AEBB',.45,101,28)+mt(1290,570,270,260,'#8C6A9A','#6B4C82','#FFE3D8','#D9AEBB',.45,102,28)+mt(560,470,270,250,'#83628F','#62457B','#FFE3D8','#D9AEBB',.45,103,30)+mt(860,400,300,310,'#83628F','#62457B','#FFE3D8','#D9AEBB',.45,104,30)+range(120,1480,86,'#4F3A6B',44,.4);
+    /* 城堡 */
+    far+=P([[1080,802],[1096,700],[1124,640],[1150,612],[1290,606],[1318,650],[1340,720],[1380,802]],'#5B4672')+P([[1210,609],[1290,606],[1318,650],[1340,720],[1380,802],[1230,802],[1246,700]],'#473560');
+    far+=box(1148,566,140,44,'#F0D9C6')+P([[1142,568],[1158,540],[1278,540],[1294,568]],'#A8483F')+box(1170,520,34,60,'#F6E4D2')+P([[1164,522],[1187,484],[1210,522]],'#A8483F')+box(1256,536,30,50,'#F0D9C6')+P([[1251,538],[1271,508],[1291,538]],'#A8483F')+wins(1152,574,132,26,8,1,r,'#FFCF6E','#7a5a78',.7,.3,.6);
+    /* 湖心島 */
+    var n='<path d="M520 802C560 764 640 748 800 746C940 748 1010 766 1050 802Z" fill="#2F4A45"/>'+box(556,786,460,16,'#C9B7A4')+box(556,784,460,4,'#EADACB');
+    for(i=0;i<11;i++)n+=box(742+i*3.2,786-i*4.6,74-i*4,5,i%2?'#D8C6B4':'#F0E2D4');
+    function round(x,y,s,c){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+s+'" ry="'+f(s*1.12)+'" fill="'+c+'"/>';}
+    for(i=0;i<9;i++)n+=round(570+i*22,752-Math.sin(i/8*2.6)*16+r()*8,20+r()*10,i%2?'#3B6455':'#2E5248');
+    for(i=0;i<7;i++)n+=round(902+i*20,744+i*3.5+r()*8,20+r()*10,i%2?'#3B6455':'#2E5248');
+    /* 教堂與鐘塔 */
+    n+=box(778,672,120,72,'#FBF0E2')+box(860,672,38,72,'#0b1030',' opacity=".14"')+P([[770,674],[792,632],[884,632],[906,674]],'#A8483F')+'<path d="M796 730v-26a9 9 0 0 1 18 0v26zM828 730v-26a9 9 0 0 1 18 0v26z" fill="#FFCF6E"/>';
+    n+=box(716,572,46,174,'#FBF0E2')+box(748,572,14,174,'#0b1030',' opacity=".14"')+P([[708,574],[739,472],[770,574]],'#8E3B38')+P([[739,472],[770,574],[748,574]],'#6E2C30')+line(739,472,739,446,'#F2C14E',4)+'<path d="M728 622v-20a11 11 0 0 1 22 0v20z" fill="#FFCF6E"/>'+box(734,650,10,18,'#6b4a62')+box(710,634,58,6,'#E3CDB8');
+    /* 手搖木船 */
+    n+='<g transform="translate(1130 800)"><path d="M-74-18Q0-6 74-22L58 2H-58Z" fill="#7A4632"/><path d="M-50-16V-52M50-18V-52" stroke="#F4E3C3" stroke-width="4"/><path d="M-60-50Q0-78 60-50z" fill="#C93A2F"/><path d="M-20-61Q0-68 20-61L16-50H-16z" fill="#F4E3C3"/></g>';
+    return [far,n];};
+  /* ── 通用場景：新增的目的地沒有專屬插畫時，依「圖示」欄位挑一個 ── */
+  S.temple=function(){var c='#5D5068',far=range(120,1480,90,'#8C7690',61,.4)+range(200,1420,56,'#75617F',62,.4),n='';
+    function tower(x,b,w,h,k){var s='',y=b;for(var i=0;i<7;i++){var t=i/7,ww=w*(1-Math.pow(t,1.7)*.86),hh=h/7;s+=box(x-ww/2,y-hh,ww,hh+1,i%2?'#6A5B70':k)+box(x-ww/2-5,y-hh,ww+10,6,'#8C7A88');y-=hh;}return s+P([[x-w*.09,y],[x,y-h*.17],[x+w*.09,y]],k)+box(x-w*.13,b-h*.13,w*.26,h*.13,'#FFC977');}
+    n+=quay(360,1240,20,'#443A50','#6f6078')+box(400,730,800,52,c)+box(450,690,700,42,'#6A5B70')+box(520,650,560,42,c);
+    for(var i=0;i<18;i++)n+=box(414+i*44,742,16,30,i%3?'#2F2740':'#FFC977');for(i=0;i<14;i++)n+=box(468+i*49,698,14,28,i%4?'#2F2740':'#FFC977');
+    n+=tower(560,652,96,170,c)+tower(1040,652,96,170,c)+tower(690,652,104,220,c)+tower(910,652,104,220,c)+tower(800,652,130,330,c);
+    var r=R(8);for(i=0;i<16;i++){var x=i<8?370+i*20:1090+i*10;n+='<circle cx="'+x+'" cy="'+f(766-r()*30)+'" r="'+f(16+r()*14)+'" fill="#2E4A44"/>';}
+    return [far,n];};
+  S.palm=function(){var far=range(100,1500,150,'#4F8E9C',65,.5)+range(260,1360,90,'#3B7684',66,.5),n='<path d="M430 802C520 756 700 744 830 748C980 752 1120 768 1190 802Z" fill="#F0D7A0"/><path d="M430 802C520 768 700 758 830 760C980 762 1120 776 1190 802Z" fill="#DDBB7C"/>';
+    function palm(x,h,b){var tx=x+b,ty=770-h,s='<path d="M'+(x-9)+' 772Q'+(x+b*.1)+' '+(770-h*.5)+' '+(tx-4)+' '+ty+'L'+(tx+5)+' '+ty+'Q'+(x+b*.1+16)+' '+(770-h*.5)+' '+(x+10)+' 772Z" fill="#6B4A3A"/>';
+      [[-150,30],[-130,-34],[-70,-78],[70,-78],[136,-30],[150,34],[-90,92],[96,92]].forEach(function(d,i){s+='<path d="M'+tx+' '+ty+'Q'+(tx+d[0]*.55)+' '+(ty+d[1]*.9-44)+' '+(tx+d[0])+' '+(ty+d[1])+'Q'+(tx+d[0]*.5)+' '+(ty+d[1]*.7-14)+' '+tx+' '+(ty+12)+'Z" fill="'+(i%2?'#1F6B57':'#2C8468')+'"/>';});return s;}
+    n+=palm(640,250,-46)+palm(760,330,54)+palm(960,230,60)+box(850,712,120,46,'#E8D9BC')+P([[830,716],[910,664],[990,716]],'#8E5A3C')+box(872,724,22,34,'#FFCF6E')+box(916,722,34,20,'#FFCF6E');
+    return [far,n+boat(1090,.6,'#27607A','#F0E3C6')];};
+  S.mosque=function(){var far=range(120,1480,170,'#6B7FA6',68,.6)+range(200,1420,80,'#58699A',69,.4),t='#2F7F9A',w='#E4CDA2',w2='#C9AC7C',n=quay(320,1280,20,'#6B5A66','#94808a');
+    function dome(x,b,r2,c){return '<path d="M'+(x-r2)+' '+b+'C'+(x-r2*1.16)+' '+(b-r2*.9)+' '+(x-r2*.3)+' '+(b-r2*1.25)+' '+x+' '+(b-r2*1.72)+'C'+(x+r2*.3)+' '+(b-r2*1.25)+' '+(x+r2*1.16)+' '+(b-r2*.9)+' '+(x+r2)+' '+b+'Z" fill="'+c+'"/><path d="M'+x+' '+(b-r2*1.72)+'C'+(x+r2*.3)+' '+(b-r2*1.25)+' '+(x+r2*1.16)+' '+(b-r2*.9)+' '+(x+r2)+' '+b+'H'+(x+r2*.35)+'C'+(x+r2*.6)+' '+(b-r2)+' '+(x+r2*.2)+' '+(b-r2*1.3)+' '+x+' '+(b-r2*1.72)+'Z" fill="#0b1030" opacity=".2"/>'+line(x,b-r2*1.72,x,b-r2*1.72-24,'#F2C14E',4);}
+    function gate(x,ww,h){return box(x-ww/2,780-h,ww,h,w)+box(x-ww/2+10,790-h,ww-20,h-10,t)+'<path d="M'+(x-ww*.28)+' 780V'+(780-h*.42)+'Q'+(x-ww*.28)+' '+(780-h*.7)+' '+x+' '+(780-h*.8)+'Q'+(x+ww*.28)+' '+(780-h*.7)+' '+(x+ww*.28)+' '+(780-h*.42)+'V780Z" fill="#22304f"/>'+box(x-ww*.1,780-h*.3,ww*.2,h*.3,'#FFC977');}
+    function min(x,h){return P([[x-16,780],[x-11,780-h],[x+11,780-h],[x+16,780]],w2)+box(x-14,780-h*.4,28,14,t)+box(x-14,780-h*.7,28,14,t)+box(x-18,780-h-8,36,12,w)+dome(x,780-h-8,13,t);}
+    n+=box(420,690,760,90,w)+wins(430,700,740,70,15,1,R(3),'#FFC977','#4a4a6a',.4,.36,.7)+min(440,330)+min(1160,330)+box(560,650,90,50,w)+dome(605,652,48,t)+box(950,650,90,50,w)+dome(995,652,48,t)+box(735,560,130,90,w2)+dome(800,562,72,t)+gate(800,200,230);
+    return [far,n];};
+  S.steppe=function(){var far=mt(420,520,260,240,'#7C93B8','#566D97','#EEF4F8','#B4C6DC',.55,81)+mt(1180,500,280,250,'#7C93B8','#566D97','#EEF4F8','#B4C6DC',.55,82)+mt(800,400,300,290,'#6F88B0','#4A618C','#F4F8FA','#B4C6DC',.6,83),n='<path d="M340 802C460 748 640 740 800 744C980 748 1160 760 1270 802Z" fill="#5E7F62"/><path d="M340 802C460 768 640 758 800 760C980 764 1160 776 1270 802Z" fill="#456650"/>';
+    function yurt(x,s){return '<g transform="translate('+x+' 764) scale('+s+')"><path d="M-70 0V-46H70V0z" fill="#F4EDE0"/><path d="M-78-44Q-40-86 0-90Q40-86 78-44z" fill="#E3D5BC"/><path d="M-70-34H70v8H-70z" fill="#C2573D"/><rect x="-14" y="-36" width="28" height="36" fill="#FFC977"/></g>';}
+    var r=R(5);for(var i=0;i<14;i++){var x=i<7?400+i*24:1080+(i-7)*24;n+=tree(x,60+r()*50+30,'#2F5148');}
+    return [far,n+yurt(690,1)+yurt(880,1.25)+yurt(1010,.8)];};
 
-function openSheet(type) {
-  document.getElementById('sheetTitle').textContent = FORMS[type].title;
-  document.getElementById('sheetBody').innerHTML = buildForm(type);
-  document.getElementById('modalOverlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeSheet() {
-  document.getElementById('modalOverlay').classList.remove('open');
-  document.body.style.overflow = '';
-}
-function overlayClick(e) { if (e.target === document.getElementById('modalOverlay')) closeSheet(); }
+  /* 北極：旅程終點，只剩浮冰與一艘船 */
+  S.pole=function(){function floe(x,w,h,i){return P([[x-w,802],[x-w*.7,802-h*.8],[x-w*.1,802-h],[x+w*.6,802-h*.7],[x+w,802]],i%2?'#BFE0EA':'#DDF0F4')+P([[x-w*.1,802-h],[x+w*.6,802-h*.7],[x+w,802],[x+w*.1,802]],'#7FB0C6');}
+    var far=floe(300,150,46,0)+floe(620,110,30,1)+floe(1080,190,58,0)+floe(1370,120,34,1);
+    var n=floe(520,90,22,1)+floe(980,120,26,0)+'<g transform="translate(790 800) scale(1.25)"><path d="M-70-24Q0-10 76-32L58 2H-54Z" fill="#C93A2F"/><path d="M-70-24Q0-10 76-32l-3 8Q0-2 -66-17z" fill="#F4EDE0"/><rect x="-34" y="-58" width="46" height="36" fill="#F4EDE0"/><rect x="-26" y="-51" width="12" height="13" fill="#FFCF6E"/><rect x="-8" y="-51" width="12" height="13" fill="#FFCF6E"/><path d="M26-24V-108M26-108L72-32M26-108L-34-58" stroke="#F4EDE0" stroke-width="3" fill="none"/><path d="M26-106l26 9-26 9z" fill="#FFCF6E"/></g>';
+    return [far,n];};
+  function svg(k){var s=typeof k==='object'?AUTO.draw(k):(S[k]||S.steppe)();return '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1600" viewBox="0 0 1600 1600"><defs><clipPath id="a"><rect width="1600" height="800"/></clipPath></defs><g clip-path="url(#a)">'+s[0]+'</g><g transform="translate(0 800)"><g clip-path="url(#a)">'+s[1]+'</g></g></svg>';}
+  return {kit:{R:R,P:P,box:box,line:line,f:f,mt:mt,range:range},svg:svg,has:function(k){return !!S[k];},auto:function(o){var id='auto:'+[o.key,o.title,o.sub,o.icon,o.lat].join('|');if(!S[id])S[id]=function(){return AUTO.draw(o);};return id;}};
+})();
 
-async function submitSheet(type) {
-  const name  = (document.getElementById('f_name')?.value || '').trim();
-  const email = (document.getElementById('f_email')?.value || '').trim();
-  const msg   = (document.getElementById('f_msg')?.value || '').trim();
-  const btn = document.getElementById('sheetSubmitBtn');
-  const success = document.getElementById('sheetSuccess');
-  const error = document.getElementById('sheetError');
-  const emailEl = document.getElementById('f_email');
-
-  if (!email || !email.includes('@')) {
-    emailEl.style.borderColor = '#B5573C'; emailEl.focus();
-    setTimeout(() => { emailEl.style.borderColor = ''; }, 1500); return;
+/* 自動插畫：依地名挑地形與地標，再用「key」當種子排版，所以每一列都有自己的圖 */
+var AUTO=(function(){
+  var K=SCENES.kit,R=K.R,P=K.P,box=K.box,line=K.line,f=K.f;
+  function g(x,y,s,c,m){return'<g transform="translate('+f(x)+' '+f(y)+') scale('+(m?-s:s)+' '+s+')">'+c+'</g>';}
+  function el(x,y,a,b,c){return'<ellipse cx="'+f(x)+'" cy="'+f(y)+'" rx="'+f(a)+'" ry="'+f(b)+'" fill="'+c+'"/>';}
+  function p(d,c,x){return'<path d="'+d+'" fill="'+c+'"'+(x||'')+'/>';}
+  function st(d,c,w){return'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';}
+  var Y='#FFCF6E',D='#0b1030';
+  function sh(x,y,w,h){return box(x,y,w,h,D,' opacity=".16"');}
+  function grid(x,y,w,h,c,r,rnd,q){var s='';for(var i=0;i<c;i++)for(var j=0;j<r;j++)s+=box(x+w/c*(i+.25),y+h/r*(j+.22),w/c*.5,h/r*.56,rnd()<(q||.55)?Y:'#38405f');return s;}
+  function dome(x,b,r,c){return p('M'+(x-r)+' '+b+'C'+(x-r*1.16)+' '+(b-r*.9)+' '+(x-r*.3)+' '+(b-r*1.25)+' '+x+' '+(b-r*1.75)+'C'+(x+r*.3)+' '+(b-r*1.25)+' '+(x+r*1.16)+' '+(b-r*.9)+' '+(x+r)+' '+b+'Z',c)+p('M'+x+' '+(b-r*1.75)+'C'+(x+r*.3)+' '+(b-r*1.25)+' '+(x+r*1.16)+' '+(b-r*.9)+' '+(x+r)+' '+b+'H'+(x+r*.3)+'C'+(x+r*.55)+' '+(b-r)+' '+(x+r*.2)+' '+(b-r*1.3)+' '+x+' '+(b-r*1.75)+'Z',D,' opacity=".18"')+line(x,b-r*1.75,x,b-r*1.75-r*.5,'#F2C14E',3);}
+  function roofE(y,w,h,c){return p('M'+(-w)+' '+(y+4)+'Q'+(-w*.72)+' '+(y-h*.25)+' '+(-w*.5)+' '+(y-h)+'H'+w*.5+'Q'+w*.72+' '+(y-h*.25)+' '+w+' '+(y+4)+'L'+(w*.9)+' '+(y+9)+'H'+(-w*.9)+'Z',c);}
+  /* ── 地標（底部在 0,0，往上畫）：[寬, 畫法] ── */
+  var L={
+    lattice:[150,function(r,o){var c=o&&o.red?'#D9472F':'#6E5A63',s=st('M-70 0Q-22-120-10-330','none',1)+p('M-78 0Q-30-110-9-330H9Q30-110 78 0H46Q38-46 0-50Q-38-46-46 0Z',c)+box(-50,-92,100,11,o&&o.red?'#F6EBDD':'#8a7580')+box(-28,-190,56,9,o&&o.red?'#F6EBDD':'#8a7580')+box(-14,-338,28,12,o&&o.red?'#F6EBDD':'#8a7580')+line(0,-338,0,-388,c,5);for(var i=0;i<4;i++)s+=st('M'+(-26+i*5)+' '+(-104-i*48)+'L'+(26-i*5)+' '+(-146-i*48)+'M'+(26-i*5)+' '+(-104-i*48)+'L'+(-26+i*5)+' '+(-146-i*48),'#F6EBDD',2.4);return s;}],
+    clock:[130,function(r){return box(24,-86,190,86,'#C99F68')+grid(30,-80,176,70,9,2,r)+P([[22,-86],[36,-110],[202,-110],[216,-86]],'#4a4a63')+box(-28,-250,56,250,'#D9B27A')+sh(8,-250,20,250)+grid(-20,-190,40,170,3,5,r,.35)+box(-34,-300,68,56,'#E8C994')+el(0,-272,21,21,'#FFF6DE')+st('M0-272V-286M0-272L9-266','#33304a',4)+P([[-36,-300],[0,-392],[36,-300]],'#4a4a63')+box(-12,-330,24,18,Y)+line(0,-392,0,-412,'#F2C14E',4);}],
+    castle:[330,function(r){var s=box(-150,-90,300,90,'#D9C3AE')+sh(60,-90,90,90);for(var i=0;i<12;i++)s+=box(-150+i*26,-102,14,13,'#D9C3AE');[[-150,150,30],[-62,210,34],[34,260,38],[138,170,30]].forEach(function(t){s+=box(t[0]-t[2],-t[1],t[2]*2,t[1],'#EAD7C3')+sh(t[0]+t[2]*.3,-t[1],t[2]*.7,t[1])+P([[t[0]-t[2]-7,-t[1]],[t[0],-t[1]-t[2]*2.7],[t[0]+t[2]+7,-t[1]]],'#3F5C86')+box(t[0]-6,-t[1]+18,12,24,Y)+box(t[0]-6,-t[1]+66,12,20,'#4a4a63')+line(t[0],-t[1]-t[2]*2.7,t[0],-t[1]-t[2]*2.7-14,'#F2C14E',3);});return s+p('M-22 0V-40a22 22 0 0 1 44 0V0Z','#4a3a48');}],
+    church:[210,function(r){return box(-20,-92,130,92,'#FBF0E2')+sh(76,-92,34,92)+P([[-30,-90],[-6,-140],[96,-140],[120,-90]],'#A8483F')+p('M8-16v-36a11 11 0 0 1 22 0v36zM52-16v-36a11 11 0 0 1 22 0v36z',Y)+box(-74,-190,56,190,'#FBF0E2')+sh(-36,-190,18,190)+P([[-82,-188],[-46,-300],[-10,-188]],'#7E3436')+line(-46,-300,-46,-326,'#F2C14E',4)+p('M-57-140v-22a11 11 0 0 1 22 0v22z',Y);}],
+    onion:[260,function(r){var s=box(-110,-100,220,100,'#E9D9C4')+sh(60,-100,50,100)+grid(-100,-86,200,60,8,1,r,.7);[[-86,130,24,'#3E8E7E'],[86,130,24,'#D9A23A'],[-38,176,26,'#C4503F'],[42,176,26,'#3F6FA8'],[0,230,34,'#D9A23A']].forEach(function(t){s+=box(t[0]-t[2]*.7,-t[1],t[2]*1.4,t[1]-40,'#F4E8D6')+box(t[0]-5,-t[1]+14,10,26,Y)+dome(t[0],-t[1]+2,t[2],t[3]);});return s;}],
+    pagoda:[180,function(r){var s='',y=0;for(var i=0;i<5;i++){var w=78-i*11,h=44-i*3;s+=box(-w*.62,y-h,w*1.24,h,i%2?'#B8432F':'#C9523A')+box(-w*.4,y-h+10,w*.8,h-18,i%2?'#5b2a2a':Y)+roofE(y-h,w*1.12,16,'#3A3550');y-=h+12;}return s+line(0,y+6,0,y-46,'#F2C14E',5)+line(-9,y-14,9,y-14,'#F2C14E',3)+line(-7,y-24,7,y-24,'#F2C14E',3);}],
+    palace:[340,function(r){return box(-160,-22,320,22,'#B9AFA6')+box(-132,-96,264,76,'#A83A32')+grid(-126,-86,252,62,9,1,r,.8)+roofE(-94,178,42,'#3E5C6B')+box(-84,-172,168,38,'#A83A32')+grid(-78,-166,156,28,7,1,r,.8)+roofE(-170,122,44,'#3E5C6B')+box(-64,-218,128,7,'#54768a');}],
+    stupa:[260,function(r){return box(-120,-24,240,24,'#EADFCB')+box(-96,-48,192,26,'#D9A83A')+box(-72,-70,144,24,'#EBC25A')+p('M-60-70Q-66-130-24-150Q-14-190-7-250L0-306L7-250Q14-190 24-150Q66-130 60-70Z','#E3B13F')+p('M10-70Q20-140 6-250L0-306L7-250Q14-190 24-150Q66-130 60-70Z',D,' opacity=".16"')+[-102,102].map(function(x){return p('M'+(x-15)+'-48Q'+(x-14)+'-76 '+x+'-112Q'+(x+14)+'-76 '+(x+15)+'-48Z','#E3B13F');}).join('')+p('M-14-48v-14a14 14 0 0 1 28 0v14z','#7a4a2a');}],
+    wat:[340,function(r){function t(w,y,h,c){return P([[-w,y],[0,y-h],[w,y]],c)+P([[-w*.84,y],[0,y-h*.84],[w*.84,y]],'#E3B13F')+st('M'+(-w)+' '+y+'q-16-2-18-20M'+w+' '+y+'q16-2 18-20M0 '+(y-h)+'q-2-18 6-34','#F2C14E',5);}var s=box(-130,-20,260,20,'#D9CDBE')+box(-104,-100,208,82,'#FBF3E6')+sh(50,-100,54,82);for(var i=0;i<6;i++)s+=box(-100+i*38,-100,9,82,'#C89A3A');return s+p('M-20-18v-46q20-26 40 0v46z','#7a2e2a')+t(142,-96,84,'#B8432F')+t(104,-136,82,'#2F7A5E')+t(64,-176,72,'#B8432F')+el(0,-122,13,15,'#FFE9A8');}],
+    mosque:[330,function(r){var w='#F1E6D2',t='#2F7F9A',s=box(-130,-92,260,92,w)+sh(60,-92,70,92);for(var i=0;i<7;i++)s+=p('M'+(-120+i*36)+'-8v-40a12 14 0 0 1 24 0v40z',i%3?'#46567a':Y);[-156,156].forEach(function(x){s+=box(x-10,-250,20,250,w)+box(x-15,-170,30,9,t)+box(x-15,-250,30,10,t)+dome(x,-250,11,'#D9A23A');});return s+box(-62,-122,124,32,w)+dome(0,-120,66,o3(r))+dome(-96,-90,26,t)+dome(96,-90,26,t);function o3(q){return q()<.5?'#D9A23A':t;}}],
+    angkor:[420,function(r){var s=box(-200,-44,400,44,'#5D5068')+box(-160,-76,320,34,'#6A5B70');for(var i=0;i<14;i++)s+=box(-190+i*28,-34,12,26,i%3?'#2F2740':Y);[[-140,90,34],[140,90,34],[-72,130,38],[72,130,38],[0,200,50]].forEach(function(t){for(var k=0;k<6;k++){var a=k/6,w=t[2]*(1-Math.pow(a,1.8)*.8);s+=box(t[0]-w,-74-t[1]*(a+1/6),w*2,t[1]/6+1,k%2?'#6A5B70':'#5D5068')+box(t[0]-w-4,-74-t[1]*(a+1/6),w*2+8,5,'#8C7A88');}s+=P([[t[0]-7,-74-t[1]],[t[0],-74-t[1]*1.2],[t[0]+7,-74-t[1]]],'#5D5068');});return s;}],
+    pyramid:[420,function(){function q(x,w,h){return P([[x-w,0],[x,-h],[x+w*.24,0]],'#E8BE78')+P([[x,-h],[x+w,0],[x+w*.24,0]],'#B5844F')+st('M'+(x-w*.66)+' '+(-h*.34)+'L'+(x+w*.16)+' '+(-h*.34),'#D3A763',3);}return q(-120,130,150)+q(60,180,230)+q(210,90,100)+box(-34,-26,60,26,'#A9774A')+el(34,-36,17,20,'#C08C58');}],
+    windmill:[190,function(){return P([[-44,0],[-28,-150],[28,-150],[44,0]],'#7A4A3E')+P([[8,0],[6,-150],[28,-150],[44,0]],D,' opacity=".18"')+p('M-32-150q32-44 64 0z','#3A3550')+box(-9,-100,18,24,Y)+box(-11,-34,22,34,'#33304a')+'<g transform="translate(0 -152) rotate(24)">'+[0,90,180,270].map(function(a){return'<g transform="rotate('+a+')">'+line(0,0,0,-122,'#F4E8D6',5)+box(2,-120,24,92,'#F4E8D6',' opacity=".92"')+'</g>';}).join('')+'</g>'+el(0,-152,8,8,'#33304a');}],
+    lighthouse:[90,function(){var s='';for(var i=0;i<5;i++){var a=i/5,b=(i+1)/5,w=34;s+=P([[-w+12*a,-210*a],[w-12*a,-210*a],[w-12*b,-210*b],[-w+12*b,-210*b]],i%2?'#C93A2F':'#FBF6EA');}return s+sh(8,-210,16,210)+box(-30,-220,60,10,'#1C2A3A')+box(-17,-252,34,32,'#FFE9A8')+p('M-22-252a22 20 0 0 1 44 0z','#C93A2F');}],
+    towers:[420,function(r){var s='',x=-200,C=['#5A6C98','#465683','#6E7FA8','#3D4A74','#7F8FB5'];while(x<190){var w=36+r()*34,h=110+r()*190*(1-Math.abs(x)/320),c=C[Math.floor(r()*5)];s+=box(x,-h,w,h,c)+sh(x+w*.7,-h,w*.3,h)+grid(x+3,-h+8,w-6,h-14,3,Math.round(h/20),r,.5);if(r()<.35)s+=line(x+w/2,-h,x+w/2,-h-34,c,4);x+=w+3;}return s;}],
+    stack:[120,function(r){var s=P([[-40,0],[-34,-60],[34,-60],[40,0]],'#3F8F8B'),y=-60;for(var i=0;i<8;i++){s+=P([[-24,y],[-33,y-32],[33,y-32],[24,y]],i%2?'#4FA39C':'#3F8F8B')+sh(8,y-32,18,32)+grid(-20,y-28,40,22,4,1,r,.7);y-=32;}return s+box(-16,y-26,32,26,'#3F8F8B')+line(0,y-26,0,y-92,'#6FBDB2',6);}],
+    arch:[230,function(){return box(-104,-170,208,170,'#E3CDAE')+sh(44,-170,60,170)+p('M-34 0V-84a34 34 0 0 1 68 0V0Z','#6b5868')+p('M-86 0V-50a16 16 0 0 1 32 0V0ZM54 0V-50a16 16 0 0 1 32 0V0Z','#6b5868')+box(-114,-186,228,18,'#F0DDC2')+box(-104,-140,208,7,'#C9B08F')+box(-96,-206,192,20,'#D9C1A0');}],
+    arena:[340,function(){var s=p('M-160 0V-120Q-160-150-100-160L20-170Q60-150 90-104L150-90V0Z','#D9B68A')+p('M40-168Q74-146 96-104L150-90V0H60Z',D,' opacity=".14"');for(var j=0;j<3;j++)for(var i=0;i<9-j*2;i++)s+=p('M'+(-146+i*33)+' '+(-6-j*48)+'v-22a10 12 0 0 1 20 0v22z',i%3?'#6b4a58':Y);return s+line(-160,-46,150,-46,'#EBD0AA',4)+line(-160,-94,104,-94,'#EBD0AA',4);}],
+    bridge:[620,function(o){var c='#C9432F';return st('M-300-40Q-230-60-170-236Q0-20 170-236Q230-60 300-40',c,6)+[-240,-205,-130,-90,-50,-10,30,70,110,150,205,240].map(function(x){var y=Math.abs(x)<170?-236+216*(1-Math.pow(x/170,2)):-236+(Math.abs(x)-170)*1.5;return line(x,-40,x,Math.min(-46,y),c,2.4);}).join('')+box(-310,-46,620,12,c)+[-170,170].map(function(x){return box(x-11,-250,22,252,c)+box(x-18,-150,36,8,'#A5321F')+box(x-18,-200,36,8,'#A5321F');}).join('');}],
+    shells:[320,function(){function q(x,w,h,m){return'<g transform="translate('+x+' -34) scale('+(m?-1:1)+' 1)">'+p('M0 0Q'+(-w*.1)+' '+(-h*.8)+' '+w*.7+' '+(-h)+'Q'+w*.5+' '+(-h*.4)+' '+w+' 0Z','#FBF6EA')+p('M'+w*.7+' '+(-h)+'Q'+w*.5+' '+(-h*.4)+' '+w+' 0H'+w*.6+'Q'+w*.35+' '+(-h*.5)+' '+w*.7+' '+(-h)+'Z','#C9CFDA')+'</g>';}return box(-160,-34,320,34,'#B58E72')+box(-150,-24,300,12,Y)+q(-140,90,96)+q(-84,120,150)+q(-10,100,116)+q(150,80,80,1);}],
+    wheel:[230,function(){var s=st('M0-130L-56 0M0-130L56 0','#F4E8D6',8),i;for(i=0;i<12;i++){var a=i*Math.PI/6;s+=line(0,-130,Math.cos(a)*104,-130+Math.sin(a)*104,'#C9CFE0',2.4);}s+='<circle cx="0" cy="-130" r="104" fill="none" stroke="#F4E8D6" stroke-width="6"/>';for(i=0;i<12;i++){a=i*Math.PI/6;s+=box(Math.cos(a)*108-9,-134+Math.sin(a)*108,18,18,['#E2574C','#F2B84B','#4FA39C','#5B86C4'][i%4]);}return s+el(0,-130,10,10,'#E2574C');}],
+    torii:[230,function(){return box(-70,-150,17,150,'#D0432F')+box(53,-150,17,150,'#D0432F')+box(-88,-122,176,13,'#D0432F')+p('M-118-172Q0-150 118-172L110-150Q0-138-110-150Z','#D0432F')+p('M-124-184Q0-160 124-184L118-172Q0-150-118-172Z','#33304a')+box(-9,-146,18,26,'#33304a');}],
+    terraces:[420,function(r){var s='';for(var i=0;i<6;i++){var w=200-i*26;s+=P([[-w,-i*24],[-w+10,-(i+1)*24],[w-10,-(i+1)*24],[w,-i*24]],i%2?'#6E9A5B':'#5B8750')+box(-w+6,-i*24-8,w*2-12,8,'#B9AE9C');}for(i=0;i<5;i++){var x=-92+i*40,h=30+r()*14;s+=box(x,-144-h,30,h,'#CDBFA8')+P([[x-3,-144-h],[x+15,-168-h],[x+33,-144-h]],'#B9AE9C')+box(x+10,-144-h+10,10,16,i%2?'#4a4038':Y);}return s;}],
+    figure:[260,function(){return p('M-130 0Q-90-90-40-150Q-10-176 20-160Q80-110 130 0Z','#2F6B57')+p('M10-164Q80-110 130 0H40Q50-90 10-164Z',D,' opacity=".2"')+box(-13,-192,26,28,'#C9BFAF')+P([[-9,-192],[-12,-262],[-66,-258],[-66,-270],[-10,-280],[10,-280],[66,-270],[66,-258],[12,-262],[9,-192]],'#F4EDE0')+el(0,-290,8,10,'#F4EDE0');}],
+    monastery:[330,function(r){var s=P([[-170,0],[-120,-90],[-30,-130],[60,-124],[130,-70],[170,0]],'#A98A6C')+P([[20,-128],[60,-124],[130,-70],[170,0],[50,0]],D,' opacity=".16"');[[-120,60,70,40],[-60,96,90,50],[30,100,86,46],[96,62,54,40],[-36,146,110,54]].forEach(function(b){s+=P([[b[0]-3,-b[1]],[b[0],-b[1]-b[3]],[b[0]+b[2],-b[1]-b[3]],[b[0]+b[2]+3,-b[1]]],'#FBF3E6')+box(b[0]-2,-b[1]-b[3]-7,b[2]+4,9,'#9C3B32')+grid(b[0]+4,-b[1]-b[3]+8,b[2]-8,b[3]-14,4,1,r,.6);});s+=st('M-36-206L-160-60M74-206L170-40','#F4E8D6',2);for(var i=1;i<7;i++)s+=P([[-36-i*18,-206+i*21],[-46-i*18,-190+i*21],[-28-i*18,-190+i*21]],['#E2574C','#F2B84B','#FBF3E6','#4FA39C','#5B86C4','#E2574C'][i-1])+P([[74+i*13,-206+i*22],[66+i*13,-190+i*22],[84+i*13,-190+i*22]],['#5B86C4','#FBF3E6','#E2574C','#4FA39C','#F2B84B','#5B86C4'][i-1]);return s;}],
+    heads:[300,function(){function m(x,s){return'<g transform="translate('+x+' 0) scale('+s+')">'+p('M-34 0L-30-120Q-30-168 0-170Q32-168 32-120L36 0Z','#7C7F8C')+p('M6-170Q32-168 32-120L36 0H10Z',D,' opacity=".2"')+box(-32,-122,58,11,'#5d606d')+p('M-14-112L-24-66H-2Z','#8d909c')+box(-20,-50,30,7,'#5d606d')+'</g>';}return m(-100,.8)+m(0,1.1)+m(104,.9);}],
+    yurts:[360,function(){function y(x,s){return'<g transform="translate('+x+' 0) scale('+s+')">'+p('M-70 0V-46H70V0z','#F4EDE0')+p('M-78-44Q-40-86 0-90Q40-86 78-44z','#E3D5BC')+box(-70,-34,140,8,'#C2573D')+box(-14,-36,28,36,Y)+'</g>';}return y(-120,.95)+y(24,1.25)+y(150,.8);}],
+    chalets:[380,function(r){var s='';for(var i=0;i<4;i++){var x=-150+i*98,w=78,h=50+r()*18;s+=box(x-w/2,-h,w,h,['#8A5A3C','#A06A44','#7A4A34','#94603E'][i])+P([[x-w/2-14,-h+6],[x,-h-46],[x+w/2+14,-h+6]],'#33304a')+P([[x-w/2-14,-h+6],[x,-h-46],[x,-h-36],[x-w/2-4,-h+6]],'#F4F8FA')+grid(x-w/2+6,-h+10,w-12,h-18,3,1,r,.8);}return s;}],
+    houses:[430,function(r,o){var s='',x=-210,C=(o&&o.c)||['#E9B44C','#D97B4A','#E7DCC4','#C8553D','#8FB0B8','#E3A0A0'];while(x<190){var w=54+r()*18,h=90+r()*56,c=C[Math.floor(r()*C.length)];s+=box(x,-h,w,h,c)+sh(x+w*.86,-h,w*.14,h)+P([[x-3,-h+1],[x+w/2,-h-26-r()*14],[x+w+3,-h+1]],(o&&o.roof)||'#A8483F')+grid(x+4,-h+8,w-8,h-22,3,3,r,.55);x+=w+1;}return s;}]
+  };
+  /* ── 天空與前景小物 ── */
+  function balloon(x,y,s,c){return g(x,y,s,p('M-44-60a44 48 0 0 1 88 0Q40-24 12 0H-12Q-40-24-44-60Z',c)+p('M-16-106Q-30-50-8 0H8Q30-50 16-106Q0-110-16-106Z','#FFF3D6')+st('M-10 0L-7 16M10 0L7 16','#5b4a50',2)+box(-9,16,18,13,'#7A4A34'));}
+  function plane(x,y,s){return g(x,y,s,p('M-60 0Q-40-12 40-10Q62-8 66 0Q50 8-30 8Z','#FBF6EA')+p('M-6 0L-34 34H-20L22 2Z','#C9CFDA')+p('M-52-4L-66-28H-54L-34-6Z','#C93A2F'));}
+  var T={
+    pine:function(x,h,c){return P([[x,800-h],[x+h*.2,802],[x-h*.2,802]],c);},
+    round:function(x,h,c){return box(x-3,800-h*.5,6,h*.5,'#5b4238')+el(x,800-h*.72,h*.3,h*.36,c);},
+    cypress:function(x,h,c){return p('M'+x+' '+f(800-h*1.25)+'Q'+f(x+h*.2)+' '+f(800-h*.4)+' '+f(x+h*.07)+' 802H'+f(x-h*.07)+'Q'+f(x-h*.2)+' '+f(800-h*.4)+' '+x+' '+f(800-h*1.25)+'Z',c);},
+    palm:function(x,h,c){var H=h*1.6,s=st('M'+x+' 800Q'+(x+8)+' '+f(800-H*.5)+' '+(x+16)+' '+f(800-H),'#6B4A3A',7);[[-50,10],[-42,-16],[-16,-30],[20,-30],[44,-14],[52,12]].forEach(function(d){s+=p('M'+(x+16)+' '+f(800-H)+'q'+d[0]*.5+' '+(d[1]-16)+' '+d[0]+' '+d[1]+'q'+(-d[0]*.4)+' '+(-4-d[1]*.4)+' '+(-d[0])+' '+(-d[1]+7)+'z',c);});return s;},
+    acacia:function(x,h,c){var H=h*1.2;return st('M'+x+' 800Q'+(x+4)+' '+f(800-H*.4)+' '+(x-22)+' '+f(800-H*.86)+'M'+(x+2)+' '+f(800-H*.45)+'L'+(x+30)+' '+f(800-H*.86),'#4a3530',6)+p('M'+(x-74)+' '+f(800-H*.84)+'Q'+x+' '+f(800-H*1.3)+' '+(x+78)+' '+f(800-H*.84)+'Q'+x+' '+f(800-H*.94)+' '+(x-74)+' '+f(800-H*.84)+'Z',c);},
+    baobab:function(x,h){var H=h*1.9;return p('M'+(x-20)+' 802Q'+(x-24)+' '+f(800-H*.5)+' '+(x-11)+' '+f(800-H)+'H'+(x+11)+'Q'+(x+24)+' '+f(800-H*.5)+' '+(x+20)+' 802Z','#8A6250')+p('M'+(x+4)+' '+f(800-H)+'H'+(x+11)+'Q'+(x+24)+' '+f(800-H*.5)+' '+(x+20)+' 802H'+(x+8)+'Z',D,' opacity=".2"')+st('M'+x+' '+f(800-H)+'l-34-18M'+x+' '+f(800-H)+'l-14-30M'+x+' '+f(800-H)+'l16-30M'+x+' '+f(800-H)+'l36-16','#8A6250',7)+el(x-34,800-H-24,22,9,'#4F7F56')+el(x-10,800-H-36,22,10,'#5E9163')+el(x+20,800-H-34,22,10,'#4F7F56')+el(x+38,800-H-20,20,9,'#5E9163');},
+    cactus:function(x,h){return st('M'+x+' 800V'+f(800-h)+'M'+x+' '+f(800-h*.4)+'h-20v'+f(-h*.24)+'M'+x+' '+f(800-h*.55)+'h20v'+f(-h*.24),'#3F7A5B',13);}
+  };
+  function boat(x,r){var k=Math.floor(r()*3);return k===0?g(x,800,.62,p('M-92-26C-60-18 50-18 96-34L80 2H-74Z','#7A3E2E')+p('M-6-34V-190Q70-120 74-40Z','#FBF6EA')+p('M-14-34V-160Q-60-90-66-40Z','#E2574C')+line(-10,-26,-10,-196,'#5b4238',5)):k===1?g(x,800,.9,p('M-56-20Q0-8 60-26L46 2H-44Z','#E8EEF0')+p('M-56-20Q0-8 60-26l-2 7Q0-2-53-13z','#C93A2F')+box(-26,-46,34,28,'#F4EDE0')+box(-20,-40,10,11,Y)+line(20,-20,20,-80,'#F4EDE0',3)):g(x,800,.95,p('M-86-24Q-60-4 0-4Q60-4 92-30Q70 6 44 6H-46Q-72 6-86-24Z','#6B4231')+p('M-36-10V-34Q0-54 36-34V-10Z','#D9A23A'));}
+  /* ── 地形 ── */
+  function theme(l){return l<28?{a:'#93C3C8',b:'#5FA3A6',c:'#3B8478',g:'#2F7D6B',g2:'#256356',t:'#1F6B57',lit:'#6BA79C',sh:'#4A857E',q:'#7E8E8C',q2:'#A9B5AE'}:l<50?{a:'#A6789E',b:'#7C5688',c:'#5C4274',g:'#4C5A55',g2:'#3A4746',t:'#35584F',lit:'#8A6C9C',sh:'#684E84',q:'#6B5A78',q2:'#93809C'}:{a:'#6E86AE',b:'#4A6390',c:'#344C74',g:'#2E4A58',g2:'#213848',t:'#24504E',lit:'#5F7FA6',sh:'#3E5B84',q:'#4B5578',q2:'#76809F'};}
+  function terrain(k,c,l,r){var s='',i,j=function(a){return(r()-.5)*a;},sn=l>34||l<-38,S='#F4EDEB',S2='#C9BDD0',sd=Math.floor(r()*900);
+    if(k==='alps'){[[300,560],[1310,570],[540,450],[1080,440],[800,370]].forEach(function(m,i){s+=K.mt(m[0]+j(110),m[1]+j(70),250+r()*60,250+r()*60,c.lit,c.sh,S,S2,.4+r()*.14,sd+i,28);});return s+K.range(140,1470,70,c.c,sd+9,.4);}
+    if(k==='volcano'){var x=800+j(260),h=300+r()*60;s+=K.range(100,1500,120,c.a,sd,.5)+P([[x-420,802],[x-190,700],[x-52,800-h],[x+52,800-h],[x+190,700],[x+420,802]],c.lit)+P([[x+16,800-h],[x+52,800-h],[x+190,700],[x+420,802],[x+70,802]],c.sh);if(sn||l>-6&&l<0)s+=P([[x-52,800-h],[x+52,800-h],[x+104,800-h+74],[x+70,800-h+60],[x+40,800-h+96],[x+8,800-h+56],[x-30,800-h+90],[x-60,800-h+54],[x-104,800-h+74]],S);return s+K.range(200,1400,52,c.c,sd+2,.4);}
+    if(k==='mesa'){[[420,230,190],[1210,200,210],[800,300,250]].forEach(function(m){var x=m[0]+j(120),h=m[1]+j(50),w=m[2]+j(50),q=c.lit;s+=P([[x-w,802],[x-w*.72,800-h*.5],[x-w*.62,800-h],[x+w*.6,800-h+4],[x+w*.72,800-h*.5],[x+w,802]],q)+P([[x+w*.12,800-h+2],[x+w*.6,800-h+4],[x+w*.72,800-h*.5],[x+w,802],[x+w*.26,802]],c.sh);for(var y=1;y<4;y++)s+=st('M'+f(x-w*(.62+.03*y))+' '+f(800-h+y*h*.16)+'H'+f(x+w*(.6+.03*y)),S,3.4);});return s+K.range(140,1460,40,c.c,sd,.4);}
+    if(k==='dunes'){var A=[['#E9B77A','#C98B56',220],['#DFA05F','#B97646',150],['#CE8A50','#A5643C',90]];A.forEach(function(a,i){for(var n=0;n<3;n++){var x=360+n*420+j(200),w=330+r()*120,h=a[2]*(.7+r()*.5);s+=p('M'+f(x-w)+' 802Q'+f(x-w*.3)+' '+f(800-h*.5)+' '+f(x)+' '+f(800-h)+'Q'+f(x+w*.3)+' '+f(800-h*.7)+' '+f(x+w)+' 802Z',a[0])+p('M'+f(x)+' '+f(800-h)+'Q'+f(x+w*.3)+' '+f(800-h*.7)+' '+f(x+w)+' 802H'+f(x-w*.1)+'Q'+f(x+w*.16)+' '+f(800-h*.5)+' '+f(x)+' '+f(800-h)+'Z',a[1]);}});return s;}
+    if(k==='karst'){for(i=0;i<9;i++){var x=230+i*142+j(70),h=(150+r()*190)*(1-Math.abs(x-800)/1500),w=58+r()*34,q=i%2?c.lit:c.b;s+=p('M'+f(x-w)+' 802Q'+f(x-w*.94)+' '+f(800-h*.86)+' '+f(x-w*.2)+' '+f(800-h)+'Q'+f(x+w*.7)+' '+f(800-h*.96)+' '+f(x+w)+' 802Z',q)+p('M'+f(x+w*.1)+' '+f(800-h)+'Q'+f(x+w*.7)+' '+f(800-h*.96)+' '+f(x+w)+' 802H'+f(x+w*.3)+'Q'+f(x+w*.5)+' '+f(800-h*.6)+' '+f(x+w*.1)+' '+f(800-h)+'Z',D,' opacity=".14"');}return s+K.range(180,1420,40,c.c,sd,.4);}
+    if(k==='table'){var x=800+j(80);s+=K.range(80,1520,110,c.a,sd,.5)+P([[x-520,802],[x-400,690],[x-310,520],[x+250,512],[x+330,610],[x+380,560],[x+440,640],[x+560,802]],c.lit)+P([[x+120,514],[x+250,512],[x+330,610],[x+380,560],[x+440,640],[x+560,802],[x+190,802]],c.sh);for(i=0;i<9;i++)s+=P([[x-280+i*62,526],[x-262+i*62,526],[x-250+i*60,640+j(40)]],D,' opacity=".10"');s+=p('M'+(x-330)+' 526Q'+(x-200)+' 486 '+(x-40)+' 504Q'+(x+120)+' 484 '+(x+276)+' 520Q'+x+' 536 '+(x-330)+' 526Z','#F6EFE8',' opacity=".9"');return s+K.range(200,1420,44,c.c,sd+1,.4);}
+    return K.range(80,1520,170+r()*50,c.a,sd,.55)+K.range(200,1420,110+r()*30,c.b,sd+1,.5)+K.range(160,1460,54,c.c,sd+2,.4);
   }
-  if (FORMS[type].msgRequired && !msg) {
-    const m = document.getElementById('f_msg');
-    m.style.borderColor = '#B5573C'; m.focus();
-    setTimeout(() => { m.style.borderColor = ''; }, 1500); return;
-  }
-  btn.disabled = true; btn.textContent = '送出中…'; error.style.display = 'none';
-  try {
-    await fetch(CONTACT_URL, {
-      method: 'POST', mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type, guide: FORMS[type].guide, name, email, message: msg, timestamp: new Date().toISOString() })
-    });
-    btn.style.display = 'none';
-    const note = document.querySelector('.form-note');
-    if (note) note.style.display = 'none';
-    success.style.display = 'block';
-    success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  } catch {
-    btn.disabled = false; btn.textContent = FORMS[type].submitLabel;
-    error.style.display = 'block';
-  }
-}
-</script>
-<!-- Ocean & Yvonne：攻略清單 + 晨曦主題 -->
-<script>
-/* =========================================================
-   Ocean & Yvonne — 攻略清單（由 Google 試算表管理）
-   之後新增 / 修改攻略只要改試算表，不用再動這個檔案。
-   ========================================================= */
-(function () {
-  // Google 試算表 ID（試算表需設為「知道連結的任何人都能查看」）
-  var SHEET_ID = '12f3SMzGOD-3pMCSmdQTnzL9-UWm7hBeQm2RWgVGYEMA';
-  var SHEET_GID = '0'; // 第一個分頁
-  var CSV_URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID +
-    '/gviz/tq?tqx=out:csv&headers=1&gid=' + SHEET_GID;
-  var CACHE_KEY = 'oy_guides_v1';
-
-  // 試算表讀不到時使用的備用清單（跟試算表內容一樣即可）
-  var DEFAULTS = [
-    { key: 'kamakura',   show: 'Y', group: '日本 JAPAN',  title: '鎌倉攻略',       sub: 'Kamakura',   guide: '鎌倉',         desc: '填寫資料後，我們把鎌倉必去景點與路線整理好寄給你，完全免費。', color: 'red',    icon: 'torii' },
-    { key: 'iceland',    show: 'Y', group: '北歐 NORDIC', title: '冰島住宿攻略',   sub: 'Iceland',    guide: '冰島住宿',     desc: '填寫資料後，我們會把整理好的冰島各地區住宿推薦與訂房眉角寄給你，完全免費。', color: 'blue', icon: 'mountain' },
-    { key: 'lofoten',    show: 'Y', group: '北歐 NORDIC', title: '羅弗敦景點攻略', sub: 'Lofoten',    guide: '羅弗敦景點',   desc: '填寫資料後，我們把羅弗敦必去景點與隱藏版路線整理好寄給你，完全免費。', color: 'sage', icon: 'waves' },
-    { key: 'copenhagen', show: 'Y', group: '北歐 NORDIC', title: '哥本哈根行程表', sub: 'Copenhagen', guide: '哥本哈根行程', desc: '填寫資料後，我們把哥本哈根行程表整理好寄給你，完全免費。', color: 'yellow', icon: 'calendar' },
-    { key: 'stockholm',  show: 'Y', group: '北歐 NORDIC', title: '斯德哥爾摩景點', sub: 'Stockholm',  guide: '斯德哥爾摩景點', desc: '填寫資料後，我們把斯德哥爾摩必去景點與路線整理好寄給你，完全免費。', color: 'ink', icon: 'house' }
+  /* ── 地名 → 配方：[關鍵字, 緯度, 地形, 主地標, 副地標, 樹, 地面] ── */
+  var W=[
+   [/斯洛維尼亞|slovenia/i,46.1,'alps',['church'],['castle','houses'],'pine'],
+   [/東京|tokyo/i,35.7,'volcano',['lattice:red'],['towers','pagoda'],'round','q'],[/大阪|osaka/i,34.7,'hills',['palace'],['wheel','towers'],'round','q'],[/北海道|札幌|hokkaido|sapporo/i,43.1,'volcano',['chalets'],['clock','lighthouse'],'pine'],[/沖繩|okinawa/i,26.2,'hills',['palace'],['lighthouse','torii'],'palm'],[/京都|奈良|日本|japan|kyoto|鎌倉/i,35,'hills',['pagoda'],['torii','palace'],'round'],
+   [/釜山|busan/i,35.2,'hills',['houses'],['bridge','towers'],'pine','q'],[/首爾|韓國|濟州|seoul|korea|jeju/i,37.6,'hills',['palace'],['towers','pagoda'],'round','q'],
+   [/吳哥|暹粒|柬埔寨|angkor|cambodia/i,13.4,'hills',['angkor'],[],'palm'],[/寮國|龍坡邦|永珍|laos/i,19.9,'karst',['stupa'],['wat'],'palm'],[/清邁|chiang/i,18.8,'hills',['wat'],['stupa'],'palm'],[/曼谷|北碧|泰國|thailand|bangkok/i,13.8,'flat',['wat'],['towers','stupa'],'palm','q'],[/緬甸|蒲甘|myanmar|bagan/i,21.2,'hills',['stupa'],['stupa'],'round',0,'balloon'],[/越南|下龍|河內|峴港|會安|vietnam|hanoi/i,20.9,'karst',['pagoda'],['houses'],'palm'],
+   [/汶萊|brunei/i,4.9,'hills',['mosque'],['houses'],'palm'],[/馬來西亞|吉隆坡|malaysia/i,3.1,'hills',['towers'],['mosque'],'palm','q'],[/新加坡|singapore/i,1.3,'flat',['towers'],['wheel'],'palm','q'],[/峇里|印尼|爪哇|bali|indonesia/i,-8.4,'volcano',['pagoda'],['wat'],'palm'],[/菲律賓|長灘|巴拉望|philippines/i,10,'karst',['yurts'],['lighthouse'],'palm'],[/馬爾地夫|maldives/i,3.2,'flat',['chalets'],[],'palm'],
+   [/香港|澳門|hong ?kong|macau/i,22.3,'hills',['towers'],['wheel','houses'],'round','q'],[/台北|臺北|taipei/i,25,'hills',['stack'],['towers'],'round','q'],[/台灣|臺灣|台南|高雄|花蓮|台東|桃園|taiwan/i,24,'hills',['pagoda'],['lighthouse','houses'],'round'],[/桂林|中國|北京|上海|china/i,30,'karst',['palace'],['pagoda'],'round'],[/西藏|尼泊爾|不丹|拉達克|ladakh|nepal|tibet|bhutan/i,34.2,'alps',['monastery'],['stupa'],''],[/印度|india/i,27.2,'flat',['mosque'],['palace'],'palm','q'],[/斯里蘭卡|sri lanka/i,7.9,'hills',['stupa'],['lighthouse'],'palm'],
+   [/阿克套|曼吉斯套|aktau|mangystau/i,43.7,'mesa',['yurts'],[],''],[/哈薩克|阿拉木圖|kazakh|almaty/i,43.2,'alps',['yurts'],['onion','mosque'],'pine'],[/吉爾吉斯|kyrgyz/i,42.9,'alps',['yurts'],[],'pine'],[/塔吉克|帕米爾|tajik|pamir/i,38.6,'alps',['chalets'],['yurts'],'cypress'],[/烏茲別克|撒馬爾罕|uzbek|samarkand/i,39.7,'hills',['mosque'],['mosque'],'round','q'],[/蒙古|mongolia/i,47.9,'hills',['yurts'],['stupa'],''],[/喬治亞|亞美尼亞|georgia|armenia/i,41.7,'alps',['church'],['castle'],'cypress'],
+   [/土耳其|伊斯坦堡|turkey|istanbul|cappadocia/i,41,'hills',['mosque'],['houses'],'cypress','q','balloon'],[/杜拜|阿聯|dubai|uae/i,25.2,'dunes',['towers'],['mosque'],'palm'],[/約旦|jordan/i,30.3,'mesa',['arch'],[],''],[/以色列|israel/i,31.8,'hills',['mosque'],['castle'],'cypress'],[/埃及|egypt/i,30,'dunes',['pyramid'],[],'palm'],[/摩洛哥|morocco/i,31.6,'dunes',['mosque'],['arch'],'palm'],
+   [/坦尚尼亞|塞倫蓋蒂|吉力馬札羅|tanzania/i,-3.4,'volcano',['none'],[],'acacia'],[/肯亞|kenya/i,-1.3,'hills',['none'],[],'acacia',0,'balloon'],[/馬達加斯加|madagascar/i,-18.9,'hills',['none'],[],'baobab'],[/納米比亞|namibia/i,-22.6,'dunes',['none'],[],'acacia'],[/南非|開普敦|south africa|cape town/i,-33.9,'table',['houses'],['wheel','lighthouse'],'round'],
+   [/巴黎|法國|paris|france/i,48.9,'flat',['lattice'],['arch','houses'],'round','q'],[/倫敦|英國|london|england/i,51.5,'flat',['clock'],['wheel','houses'],'round','q'],[/蘇格蘭|愛丁堡|scotland/i,56,'hills',['castle'],['houses'],'pine'],[/愛爾蘭|ireland/i,53.3,'hills',['castle'],['lighthouse'],'round'],[/荷蘭|阿姆斯特丹|netherland|amsterdam/i,52.4,'flat',['windmill'],['houses','windmill'],'round','q'],[/比利時|belgium/i,50.8,'flat',['houses'],['clock'],'round','q'],
+   [/德國|慕尼黑|柏林|germany/i,48.1,'alps',['castle'],['houses'],'pine'],[/瑞士|switzerland|zermatt/i,46.6,'alps',['chalets'],['church'],'pine'],[/奧地利|維也納|哈修塔特|austria/i,47.6,'alps',['church'],['houses','chalets'],'pine'],[/捷克|布拉格|czech|prague/i,50.1,'hills',['castle'],['houses'],'round','q'],[/匈牙利|布達佩斯|hungary/i,47.5,'hills',['castle'],['bridge','houses'],'round','q'],[/波蘭|poland/i,50,'flat',['church'],['houses'],'round','q'],[/克羅埃西亞|croatia/i,43.5,'hills',['houses'],['castle','church'],'cypress'],[/蒙特內哥羅|波士尼亞|塞爾維亞|阿爾巴尼亞/i,42.7,'alps',['church'],['houses'],'cypress'],
+   [/羅馬|義大利|rome|italy/i,41.9,'hills',['arena'],['church','houses'],'cypress','q'],[/威尼斯|米蘭|佛羅倫斯|venice|florence/i,45,'flat',['houses'],['church','clock'],'cypress','q'],[/西班牙|巴塞隆納|馬德里|spain|barcelona/i,41.4,'hills',['church'],['houses','castle'],'cypress','q'],[/葡萄牙|里斯本|波多|portugal|lisbo|porto/i,38.7,'hills',['houses'],['castle','bridge'],'round','q'],[/希臘|聖托里尼|greece|santorini/i,36.4,'volcano',['church'],['windmill'],'cypress'],[/馬爾他|malta/i,35.9,'flat',['castle'],['church'],'','q'],
+   [/挪威|卑爾根|羅弗敦|norway|bergen|lofoten/i,60.4,'alps',['houses'],['church'],'pine','q'],[/丹麥|哥本哈根|denmark|copenhagen/i,55.7,'flat',['houses'],['windmill','clock'],'round','q'],[/瑞典|斯德哥爾摩|sweden|stockholm/i,59.3,'hills',['church'],['houses'],'pine','q'],[/冰島|iceland/i,64.1,'volcano',['church'],['chalets'],''],[/芬蘭|拉普蘭|finland/i,66.5,'hills',['chalets'],['church'],'pine'],[/愛沙尼亞|拉脫維亞|立陶宛|波羅的海/i,58,'flat',['castle'],['houses'],'pine','q'],[/俄羅斯|莫斯科|russia/i,55.8,'flat',['onion'],['onion'],'pine','q'],
+   [/紐約|芝加哥|new york/i,40.7,'flat',['towers'],['bridge','towers'],'round','q'],[/舊金山|san francisco/i,37.8,'hills',['bridge'],['houses'],'round'],[/大峽谷|猶他|亞利桑那|utah|arizona/i,36.1,'mesa',['none'],[],'cactus'],[/夏威夷|hawaii/i,21.3,'volcano',['yurts'],[],'palm'],[/美國|usa|洛杉磯|西雅圖/i,38,'mesa',['towers'],['bridge'],'round'],[/加拿大|班夫|溫哥華|canada|banff/i,51.2,'alps',['chalets'],[],'pine'],[/墨西哥|mexico/i,19.4,'volcano',['terraces'],['church'],'cactus'],[/古巴|cuba/i,23.1,'flat',['houses'],['lighthouse'],'palm','q'],
+   [/秘魯|馬丘比丘|peru|machu/i,-13.2,'alps',['terraces'],[],'round'],[/玻利維亞|bolivia/i,-20.1,'volcano',['chalets'],[],'cactus'],[/巴西|里約|brazil|rio/i,-22.9,'karst',['figure'],['towers'],'palm'],[/阿根廷|智利|巴塔哥尼亞|argentina|chile|patagonia/i,-50.9,'alps',['chalets'],[],'pine'],[/復活節島|easter/i,-27.1,'hills',['heads'],[],'palm'],[/南美/i,-16,'alps',['terraces'],['church'],'round'],
+   [/雪梨|sydney/i,-33.9,'flat',['shells'],['towers','bridge'],'round','q'],[/澳洲|australia|墨爾本/i,-37.8,'mesa',['shells'],['lighthouse'],'round'],[/紐西蘭|new zealand/i,-44,'alps',['church'],['chalets'],'pine'],[/關島|帛琉|斐濟|大溪地|guam|palau|fiji/i,7.5,'karst',['yurts'],['lighthouse'],'palm']
   ];
-
-  // 試算表欄位名稱 → 程式欄位
-  var COLS = { 'key': 'key', '顯示': 'show', '分組': 'group', '標題': 'title', '英文': 'sub',
-               '攻略名稱': 'guide', '說明': 'desc', '顏色': 'color', '圖示': 'icon' };
-
-  var COLORS = { red: 'sw-red', blue: 'sw-blue', yellow: 'sw-yellow', sage: 'sw-sage', ink: 'sw-ink' };
-
-  function icon(name, dark) {
-    var c = dark ? '#24211C' : '#F7F5F0';
-    var a = 'stroke="' + c + '" stroke-width="1.8"';
-    var p = {
-      mountain: '<path d="M3 20l5-9 4 5 3-5 6 9H3z" ' + a + ' stroke-linejoin="round"/>',
-      waves:    '<path d="M2 19c3-3 6-5 10-5s7 2 10 5" ' + a + ' stroke-linecap="round"/><path d="M5 13c2-2 4-4 7-4s5 2 7 4" ' + a + ' stroke-linecap="round"/>',
-      calendar: '<rect x="3" y="5" width="18" height="16" ' + a + '/><path d="M3 10h18M8 3v4M16 3v4" ' + a + ' stroke-linecap="round"/>',
-      house:    '<path d="M4 21V9l8-6 8 6v12" ' + a + ' stroke-linejoin="round"/><path d="M9 21v-6h6v6" ' + a + '/>',
-      torii:    '<path d="M2 5c4 1 16 1 20 0M4 9h16M7 5v16M17 5v16" ' + a + ' stroke-linecap="round"/>',
-      pin:      '<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z" ' + a + ' stroke-linejoin="round"/><circle cx="12" cy="9" r="2.5" ' + a + '/>',
-      book:     '<path d="M4 4h6a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h6z" ' + a + ' stroke-linejoin="round"/>',
-      plane:    '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" ' + a + ' stroke-linejoin="round"/>',
-      train:    '<rect x="5" y="3" width="14" height="14" rx="3" ' + a + '/><path d="M5 10h14M8 21l2-4M16 21l-2-4" ' + a + ' stroke-linecap="round"/><circle cx="9" cy="13.5" r="1" fill="' + c + '"/><circle cx="15" cy="13.5" r="1" fill="' + c + '"/>',
-      boat:     '<path d="M3 15h18l-2.5 5h-13z" ' + a + ' stroke-linejoin="round"/><path d="M12 3v12M12 4l6 9h-6" ' + a + ' stroke-linejoin="round"/>',
-      bridge:   '<path d="M2 8h20M4 8v12M20 8v12M4 16c3-6 13-6 16 0M9 8v4.5M15 8v4.5" ' + a + ' stroke-linecap="round" stroke-linejoin="round"/>',
-      temple:   '<path d="M12 2v3M9 9a3 3.5 0 0 1 6 0M7 9h10M8 9v4M16 9v4M5 13h14M6.5 13v8M17.5 13v8M4 21h16M10.5 21v-4h3v4" ' + a + ' stroke-linecap="round" stroke-linejoin="round"/>',
-      mosque:   '<path d="M7 12a5 5 0 0 1 10 0M12 4v3M6 12h12v9H6zM10 21v-3a2 2 0 0 1 4 0v3M3 21V9M21 21V9M2 21h20" ' + a + ' stroke-linecap="round" stroke-linejoin="round"/>',
-      palm:     '<path d="M12 21c0-4 .8-8 2-11M14 10c-2-3-6-3-8-1M14 10c1-3 5-4 7-2M14 10c-3 .5-5 2.5-5.5 5.5M14 10c3 .5 4.5 2.5 4.5 5.5M6 21h12" ' + a + ' stroke-linecap="round" stroke-linejoin="round"/>',
-      food:     '<path d="M3 12h18a9 8 0 0 1-18 0zM14 3l-4 7M19 4l-6 6" ' + a + ' stroke-linecap="round" stroke-linejoin="round"/>',
-      coffee:   '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3" ' + a + ' stroke-linecap="round" stroke-linejoin="round"/>',
-      camera:   '<rect x="3" y="7" width="18" height="13" ' + a + ' stroke-linejoin="round"/><path d="M8 7l2-3h4l2 3" ' + a + ' stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.5" ' + a + '/>'
-    };
-    return '<svg viewBox="0 0 24 24" fill="none">' + (p[name] || p.pin) + '</svg>';
-  }
-
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
-    });
-  }
-
-  function parseCSV(text) {
-    var rows = [], row = [], cell = '', q = false;
-    for (var i = 0; i < text.length; i++) {
-      var ch = text[i];
-      if (q) {
-        if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
-        else cell += ch;
-      } else if (ch === '"') q = true;
-      else if (ch === ',') { row.push(cell); cell = ''; }
-      else if (ch === '\n' || ch === '\r') {
-        if (ch === '\r' && text[i + 1] === '\n') i++;
-        row.push(cell); rows.push(row); row = []; cell = '';
-      } else cell += ch;
+  var byIcon={mountain:['alps',['chalets','church','yurts'],['church'],'pine'],waves:['hills',['lighthouse','houses'],['houses'],'round'],calendar:['flat',['houses','clock','towers'],['wheel','church'],'round','q'],house:['hills',['houses','chalets'],['church','clock'],'round','q'],torii:['hills',['torii','pagoda'],['pagoda','palace'],'round'],train:['alps',['clock','houses'],['church'],'pine'],boat:['karst',['lighthouse','houses'],['church'],'palm'],bridge:['hills',['bridge'],['houses'],'round'],temple:['hills',['stupa','wat','angkor'],['wat'],'palm'],mosque:['hills',['mosque'],['mosque'],'palm','q'],palm:['karst',['yurts','lighthouse'],['lighthouse'],'palm'],food:['hills',['houses'],['wheel','clock'],'round','q'],coffee:['flat',['houses'],['church','wheel'],'round','q'],camera:['alps',['lighthouse','church'],['houses'],'pine'],plane:['flat',['towers'],['wheel'],'round','q','plane']};
+  function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+  function find(t){for(var i=0;i<W.length;i++)if(W[i][0].test(t))return W[i];return null;}
+  function draw(g0){ /* g0:{key,title,sub,group,icon,lat} → [遠景, 近景] */
+    var tx=[g0.title,g0.sub,g0.key].join(' '),w=find(tx)||find(g0.group||''),r=R(hash(tx)),pick=function(a){return a[Math.floor(r()*a.length)];},c=theme(g0.lat),rc;
+    if(w)rc=w.slice(2);else{var ic=byIcon[(g0.icon||'').toLowerCase()];rc=ic||[pick(['alps','hills','volcano','karst','mesa']),['houses','church','castle','lighthouse','chalets'],['houses','lighthouse','church'],g0.lat<24&&g0.lat>-24?'palm':pick(['pine','round'])];}
+    var far=terrain(rc[0],c,g0.lat,r),n='',i,q=rc[4]==='q',base=q?770:762,mir=r()<.5?-1:1;
+    var main=pick(rc[1]),sec=rc[2]&&rc[2].length?pick(rc[2]):null,mo={};if(/:red/.test(main)){mo.red=1;main='lattice';}
+    if(rc[5]==='balloon')for(i=0;i<3;i++)far+=balloon(470+i*300+r()*70,430+r()*120,.8+r()*.5,['#E2574C','#F2B84B','#4FA39C'][i]);
+    if(rc[5]==='plane')far+=plane(560+r()*200,470,1.5);
+    n+=q?P([[300,802],[314,base],[1286,base],[1300,802]],c.q)+box(314,base,972,5,c.q2):p('M330 802C420 '+(base+10)+' 580 '+(base-8)+' 800 '+(base-8)+'C1020 '+(base-8)+' 1180 '+(base+10)+' 1270 802Z',c.g)+p('M330 802C420 '+(base+26)+' 580 '+(base+14)+' 800 '+(base+14)+'C1020 '+(base+14)+' 1180 '+(base+26)+' 1270 802Z',c.g2);
+    function lift(x){return q?base+2:base-6+Math.pow(Math.abs(x-800)/470,2.4)*34;}
+    var mw=main==='none'?0:L[main][0],sc=main==='none'?0:Math.min(1.18,Math.max(.92,360/mw))*(.94+r()*.12),mx=800+(sec?-mir*(70+r()*30):(r()-.5)*70),sx=mx+mir*(mw*sc*.5+(sec?L[sec][0]*.36:0)+16);
+    function trees(a,b,m,h){if(!rc[3])return'';var s='';for(var i=0;i<m;i++){var x=a+(b-a)*(i+.2+r()*.6)/m,y=lift(x)-800;s+='<g transform="translate(0 '+f(y+6)+')">'+T[rc[3]](x,h*(.7+r()*.6),i%2?c.t:c.g2)+'</g>';}return s;}
+    var big=rc[3]==='acacia'||rc[3]==='baobab',den=rc[3]==='palm'||big?.45:1;
+    if(main==='none'){n+=trees(420,1180,big?6:9,big?120:80);if(big&&rc[3]==='acacia')n+=giraffe(700,lift(700))+g(905,lift(905)+2,.74,GI);}
+    else{
+      n+=trees(400,mx-mw*sc*.42,Math.max(1,Math.round(7*den)),big?100:64);n+=trees(mx+mw*sc*.42,1200,Math.max(1,Math.round(7*den)),big?100:64);
+      if(sec)n+=g(sx,lift(sx)+3,.72,L[sec][1](r,{}));
+      n+=g(mx,lift(mx)+3,sc,L[main][1](r,mo),main!=='clock'&&main!=='shells'&&r()<.4);
+      n+=trees(mx-mw*sc*.3,mx+mw*sc*.3,big?0:Math.round(3*den),26);
     }
-    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
-    if (!rows.length) return [];
-    var head = rows[0].map(function (h) { return COLS[h.trim()] || COLS[h.trim().toLowerCase()] || null; });
-    return rows.slice(1).map(function (r) {
-      var o = {};
-      head.forEach(function (k, j) { if (k) o[k] = (r[j] || '').trim(); });
-      return o;
-    }).filter(function (o) { return o.key && o.title; });
+    if(r()<.8||q)n+=boat(mir>0?430+r()*60:1130+r()*60,r);
+    return[far,n];
   }
-
-  function injectCSS() {
-    var css =
-      '.g-head{display:flex;align-items:center;gap:8px;width:100%;padding:9px clamp(13px,3.6vw,18px);' +
-      'background:rgba(36,33,28,0.045);border-bottom:2px solid var(--line);color:var(--ink);}' +
-      '.g-zh{font-family:"Noto Sans TC",sans-serif;font-size:12px;font-weight:700;letter-spacing:0.04em;}' +
-      '.g-en{font-family:"Poppins",sans-serif;font-size:9px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--grey);}' +
-      '.g-line{flex:1;}' +
-      '.g-body .row:last-child{border-bottom:2px solid var(--line);}';
-    var s = document.createElement('style');
-    s.textContent = css;
-    document.head.appendChild(s);
-  }
-
-  function render(list) {
-    var rows = document.querySelector('.rows');
-    if (!rows || typeof FORMS === 'undefined') return;
-
-    list = list.filter(function (g) { return !/^(n|no|否|隱藏|0|false)$/i.test(g.show || ''); });
-
-    // 更新表單設定（彈出視窗會用到）
-    list.forEach(function (g) {
-      FORMS[g.key] = { title: g.title, guide: g.guide || g.title, desc: g.desc || '', msgRequired: false, submitLabel: '送出申請' };
-    });
-
-    // 依試算表順序分組
-    var groups = [], byName = {};
-    list.forEach(function (g) {
-      var name = g.group || '攻略';
-      if (!byName[name]) { byName[name] = { name: name, items: [] }; groups.push(byName[name]); }
-      byName[name].items.push(g);
-    });
-
-    // 移除舊的攻略按鈕（保留 YouTube 和留言）
-    Array.prototype.slice.call(rows.children).forEach(function (el) {
-      var oc = el.getAttribute('onclick') || '';
-      if (el.classList.contains('g') || (el.tagName === 'BUTTON' && oc.indexOf('openSheet') > -1 && oc.indexOf("'contact'") === -1)) el.remove();
-    });
-    var contact = rows.querySelector('[onclick*="\'contact\'"]');
-
-    groups.forEach(function (grp) {
-      var parts = grp.name.split(/\s+/);
-      var zh = parts.shift(), en = parts.join(' ');
-      var wrap = document.createElement('div');
-      wrap.className = 'g';
-      var h = '<div class="g-head">' +
-        '<span class="g-zh">' + esc(zh) + '</span>' + (en ? '<span class="g-en">' + esc(en) + '</span>' : '') +
-        '<span class="g-line"></span></div><div class="g-body">';
-      grp.items.forEach(function (g) {
-        var color = COLORS[(g.color || '').toLowerCase()] || 'sw-ink';
-        h += '<button class="row" onclick="openSheet(\'' + esc(g.key).replace(/\\/g, '') + '\')">' +
-          '<div class="row-swatch ' + color + '">' + icon((g.icon || '').toLowerCase(), color === 'sw-yellow') + '</div>' +
-          '<div class="row-main"><div class="row-title">' + esc(g.title) + '</div><div class="row-sub">' + esc(g.sub) + '</div></div>' +
-          '<div class="row-arrow">→</div></button>';
-      });
-      wrap.innerHTML = h + '</div>';
-      rows.insertBefore(wrap, contact || null);
-    });
-  }
-
-  function start() {
-    injectCSS();
-    var cached = null;
-    try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) {}
-    render(cached && cached.length ? cached : DEFAULTS);
-
-    fetch(CSV_URL, { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(function (t) {
-        var list = parseCSV(t);
-        if (!list.length) return;
-        try { localStorage.setItem(CACHE_KEY, JSON.stringify(list)); } catch (e) {}
-        render(list);
-      })
-      .catch(function () { /* 讀不到就維持目前清單 */ });
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
+  var GI=p('M-26-62Q0-72 26-64L56-148L72-152L68-140L40-52L36-46L38 0H30L26-40H-14L-18 0H-26L-24-44Z','#E0A24E')+p('M52-150l22-6 12 8-16 6z','#E0A24E')+st('M62-154l-2-10M68-155l1-10','#5b3a2a',3)+[[-10,-58],[6,-60],[18,-52],[34,-80],[42,-104],[50,-126],[-18,-50]].map(function(a){return el(a[0],a[1],4.5,5.5,'#9A5A2E');}).join('');
+  function giraffe(x,y){return g(x,y+2,.95,GI);}
+  return {draw:draw,find:function(t){var w=find(t);return w?w[1]:null;}};
 })();
+
 </script>
 <script>
-/* =========================================================
-   Ocean & Yvonne — 晨曦主題（光暈 + 微互動 + 手機 / 電腦 RWD）
-   在 index.html 的 </body> 前加：（內嵌版）
-   拿掉這一行就會回到原本的樣式。
-   ========================================================= */
-(function () {
-  var mm = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
-  var reduce = mm('(prefers-reduced-motion: reduce)');
-  var fine = mm('(hover: hover) and (pointer: fine)');
-
-  var css = `
-.dawn{
-  --ink:#2E3754; --ink-soft:#66708F; --peach:#F4A27E; --blush:#F2B8C6; --gold:#F5C46A; --sky:#8FB6E6;
-  --glass:rgba(255,255,255,.42); --glass-hi:rgba(255,255,255,.62); --edge:rgba(255,255,255,.75);
-}
-html.dawn,.dawn body{height:auto}
-.dawn body{
-  min-height:100vh;min-height:100svh;
-  background:linear-gradient(180deg,#B9D3F1 0%,#CFD5F3 22%,#E8D3EC 42%,#F8D5D1 62%,#FCE1C4 80%,#FFF1DA 100%) fixed;
-  color:var(--ink); overflow-x:hidden;
-}
-.dawn body::before{
-  background:
-    radial-gradient(ellipse 80% 45% at 50% 100%,rgba(255,236,190,.75),transparent 70%),
-    repeating-conic-gradient(from -2deg at 50% 110%,rgba(255,255,255,.16) 0deg 3deg,transparent 3deg 11deg);
-  background-size:auto;
-  -webkit-mask-image:linear-gradient(to top,#000 5%,transparent 75%);mask-image:linear-gradient(to top,#000 5%,transparent 75%);
-}
-.ss-sun{position:fixed;left:50%;bottom:-34vmin;width:80vmin;height:80vmin;margin-left:-40vmin;border-radius:50%;z-index:0;pointer-events:none;
-  background:radial-gradient(circle,#FFFDF3 0%,#FFF0C8 20%,rgba(255,214,160,.65) 40%,rgba(255,190,170,.22) 58%,transparent 70%);
-  filter:blur(4px);animation:ssRise 2.4s cubic-bezier(.2,.8,.2,1) both,ssBreath 8s 2.4s ease-in-out infinite;}
-.ss-halo{position:fixed;left:50%;bottom:-50vmin;width:150vmin;height:150vmin;margin-left:-75vmin;border-radius:50%;z-index:0;pointer-events:none;
-  background:radial-gradient(circle,rgba(255,230,200,.45),transparent 60%);animation:ssBreath 10s ease-in-out infinite reverse;}
-.ss-mist{position:fixed;left:-10%;right:-10%;bottom:0;height:28vh;z-index:0;pointer-events:none;
-  background:linear-gradient(to top,rgba(255,250,242,.85),rgba(255,250,242,0));filter:blur(8px)}
-@keyframes ssRise{from{transform:translateY(12vmin);opacity:0}to{transform:translateY(0);opacity:1}}
-@keyframes ssBreath{0%,100%{scale:1;opacity:.95}50%{scale:1.05;opacity:1}}
-.ss-motes{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.ss-motes i{position:absolute;bottom:-10px;border-radius:50%;opacity:0;
-  background:radial-gradient(circle,rgba(255,255,255,1),rgba(255,240,220,0) 70%);animation:ssFloat linear infinite}
-@keyframes ssFloat{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}85%{opacity:.7}100%{transform:translate(var(--dx),-105vh);opacity:0}}
-
-.dawn .wrap{max-width:420px;border:1px solid var(--edge);border-radius:28px;overflow:hidden;
-  background:linear-gradient(165deg,rgba(255,255,255,.62),rgba(255,255,255,.34) 55%,rgba(255,244,236,.5));
-  -webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);
-  box-shadow:0 30px 70px -25px rgba(110,90,140,.35),0 1px 0 rgba(255,255,255,.9) inset,0 0 70px -15px rgba(255,200,150,.5);
-  transition:transform .5s cubic-bezier(.2,.8,.2,1);animation:ssWrapIn .8s cubic-bezier(.22,.9,.36,1) both;}
-@keyframes ssWrapIn{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
-.dawn .wrap::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  background:radial-gradient(460px circle at var(--cx,50%) var(--cy,0%),rgba(255,255,255,.45),transparent 45%)}
-.dawn .band{height:3px;border:none;background:linear-gradient(90deg,transparent,var(--sky),var(--blush),var(--gold),transparent)}
-.dawn .band span{display:none}
-
-.dawn .profile{border-bottom:1px solid rgba(120,110,160,.14)}
-.dawn .avatar{border:none;border-radius:50%;overflow:visible;padding:3px;
-  background:conic-gradient(from var(--ang,0deg),#FFE6A8,#F4A27E,#F2B8C6,#8FB6E6,#FFE6A8);animation:ssSpin 10s linear infinite;
-  box-shadow:0 0 22px rgba(255,200,150,.6)}
-.dawn .avatar img,.dawn .avatar svg{border-radius:50%;border:2px solid #fff}
-@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
-@keyframes ssSpin{to{--ang:360deg}}
-.dawn .p-name{background:linear-gradient(100deg,#2E3754 15%,#7A6FA8 45%,#E08A6A 65%,#2E3754 90%);background-size:220% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;animation:ssShine 8s ease-in-out infinite}
-@keyframes ssShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.dawn .p-bio{color:var(--ink-soft)}
-
-.dawn .rows{padding:14px 14px 8px;display:flex;flex-direction:column;gap:10px}
-.dawn .row,.dawn .row:last-child,.dawn .g-body .row:last-child{border:1px solid rgba(255,255,255,.8);border-radius:16px;overflow:hidden;position:relative;isolation:isolate;
-  background:linear-gradient(135deg,var(--glass-hi),var(--glass));color:var(--ink);
-  box-shadow:0 4px 14px -8px rgba(110,90,140,.25);
-  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .35s;
-  opacity:0;translate:0 10px;animation:ssIn .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i,0) * 55ms + 150ms)}
-@keyframes ssIn{to{opacity:1;translate:0 0}}
-.dawn .row::before{content:'';position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;
-  background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,226,180,.55),transparent 60%)}
-.dawn .row::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:45%;z-index:-1;pointer-events:none;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);transition:left .8s ease}
-.dawn .row:active{transform:scale(.985)}
-@media (hover:hover){
-  .dawn .row:hover{background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,248,240,.6));transform:translateY(-2px);
-    box-shadow:0 14px 30px -12px rgba(110,90,140,.4),0 0 24px -6px rgba(255,190,140,.6)}
-  .dawn .row:hover::before{opacity:1}
-  .dawn .row:hover::after{left:120%}
-  .dawn .row:hover .row-swatch::before{transform:translate(-50%,-50%) scale(1.1)}
-  .dawn .row:hover .row-arrow{transform:translateX(4px)}
-}
-.dawn .row-swatch{border:none;width:clamp(46px,12vw,54px);background:none!important;position:relative}
-.dawn .row-swatch::before{content:'';position:absolute;width:34px;height:34px;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);
-  background:var(--sw);box-shadow:0 4px 14px var(--swg),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .35s}
-.dawn .row-swatch svg{position:relative;width:16px;height:16px}
-.dawn .row-swatch svg *{stroke:#fff}
-.dawn .row-swatch svg [fill]:not([fill="none"]){fill:#fff}
-.dawn .sw-red{--sw:linear-gradient(140deg,#FFC3A8,#F28A7E);--swg:rgba(242,138,126,.5)}
-.dawn .sw-blue{--sw:linear-gradient(140deg,#B6D3F5,#7AA2DB);--swg:rgba(122,162,219,.5)}
-.dawn .sw-yellow{--sw:linear-gradient(140deg,#FFE6A6,#F2B655);--swg:rgba(242,182,85,.55)}
-.dawn .sw-sage{--sw:linear-gradient(140deg,#C8E8D8,#86BFA6);--swg:rgba(134,191,166,.5)}
-.dawn .sw-ink{--sw:linear-gradient(140deg,#B8B5E4,#7D7BB8);--swg:rgba(125,123,184,.5)}
-.dawn .row-swatch:not([class*="sw-"]){--sw:linear-gradient(140deg,#F8CFDB,#E59AB2);--swg:rgba(229,154,178,.5)}
-.dawn .row-title{color:var(--ink);font-weight:500}
-.dawn .row-sub{color:var(--ink-soft)}
-.dawn .row-arrow{border:none;color:#D9876A;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-
-.dawn .g{display:flex;flex-direction:column;gap:10px;margin-top:4px}
-.dawn .g-body{display:flex;flex-direction:column;gap:10px}
-.dawn .g-head{background:none;border:none;padding:4px 4px 0;gap:8px}
-.dawn .g-zh{color:var(--ink);letter-spacing:.14em;font-size:12px}
-.dawn .g-en{color:#C98A75;letter-spacing:.2em}
-.dawn .g-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(201,138,117,.45),transparent)}
-
-.dawn .foot{background:none;border-top:1px solid rgba(120,110,160,.14);color:var(--ink-soft);margin-top:6px}
-.dawn .foot-dots i{border:none;border-radius:50%}
-
-.dawn .modal-overlay{background:rgba(120,110,160,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.dawn .modal-sheet{border:1px solid var(--edge);border-bottom:none;border-radius:28px 28px 0 0;color:var(--ink);
-  background:linear-gradient(180deg,#FFFFFF 0%,#FFF5EE 100%);box-shadow:0 -20px 60px -15px rgba(240,170,140,.5)}
-.dawn .sheet-band{height:4px;border:none;background:linear-gradient(90deg,var(--sky),var(--blush),var(--gold))}
-.dawn .sheet-band span{display:none}
-.dawn .sheet-header{border-bottom:1px solid rgba(120,110,160,.14)}
-.dawn .sheet-title{color:var(--ink)}
-.dawn .form-desc{border-left-color:var(--peach)!important}
-.dawn .sheet-close{border:1px solid rgba(120,110,160,.3);border-radius:50%;color:var(--ink)}
-.dawn .sheet-close:hover{background:linear-gradient(140deg,var(--peach),var(--blush));color:#fff;border-color:transparent}
-.dawn .form-input{border:1px solid rgba(120,110,160,.22)!important;border-radius:12px;background:rgba(255,255,255,.85);transition:box-shadow .25s,border-color .25s}
-.dawn .form-input:focus{border-color:var(--peach)!important;box-shadow:0 0 0 4px rgba(244,162,126,.2);outline:none}
-.dawn .submit-btn,.dawn .s-yt-btn{border:none;border-radius:14px;color:#fff;background:linear-gradient(120deg,#8FB6E6,#E8A3C0 50%,#F4A27E);
-  background-size:180% 100%;box-shadow:0 10px 24px -10px rgba(230,140,140,.7);transition:background-position .5s,transform .2s,box-shadow .3s}
-.dawn .submit-btn:hover,.dawn .s-yt-btn:hover{background:linear-gradient(120deg,#8FB6E6,#E8A3C0 50%,#F4A27E);background-size:180% 100%;
-  background-position:100% 0;transform:translateY(-1px)}
-.dawn .sheet-success{border:1px solid rgba(244,162,126,.35);border-radius:16px;background:rgba(255,228,205,.4)}
-
-.ss-ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;transform:scale(0);
-  background:radial-gradient(circle,rgba(255,230,190,.8),rgba(255,230,190,0) 70%);animation:ssRipple .6s ease-out forwards}
-@keyframes ssRipple{to{transform:scale(1);opacity:0}}
-
-@media (max-width:480px){
-  .dawn .wrap{border-radius:24px}
-  .dawn .rows{padding:12px 12px 6px;gap:9px}
-  .dawn .g,.dawn .g-body{gap:9px}
-  .ss-sun{width:110vmin;height:110vmin;margin-left:-55vmin;bottom:-50vmin}
-}
-@media (min-width:760px){
-  .dawn .wrap{max-width:720px}
-  .dawn .profile{padding:34px 36px 28px;gap:22px}
-  .dawn .avatar{width:88px;height:88px}
-  .dawn .p-name{font-size:26px}
-  .dawn .p-bio{font-size:13.5px}
-  .dawn .rows{padding:22px 26px 12px;gap:12px}
-  .dawn .g{gap:12px;margin-top:8px}
-  .dawn .g-body{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .dawn .row-main{padding:16px 18px}
-  .dawn .foot{padding:16px 36px}
-}
-
-@media (prefers-reduced-motion: reduce){
-  .dawn *,.ss-sun,.ss-halo{animation:none!important;transition:none!important}
-  .dawn .row,.dawn .wrap{opacity:1;translate:none}
-  .ss-motes{display:none}
-}`;
-
-  function init() {
-    document.documentElement.classList.add('dawn');
-    var s = document.createElement('style');
-    s.textContent = css;
-    document.head.appendChild(s);
-
-    var halo = document.createElement('div'); halo.className = 'ss-halo';
-    var sun = document.createElement('div'); sun.className = 'ss-sun';
-    var mist = document.createElement('div'); mist.className = 'ss-mist';
-    var motes = document.createElement('div'); motes.className = 'ss-motes';
-    if (!reduce) {
-      var n = window.innerWidth < 480 ? 14 : 24;
-      for (var i = 0; i < n; i++) {
-        var m = document.createElement('i');
-        var size = 2 + Math.random() * 6;
-        m.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + size + 'px;height:' + size + 'px;' +
-          'animation-duration:' + (16 + Math.random() * 18) + 's;animation-delay:' + (-Math.random() * 34) + 's;' +
-          '--dx:' + (Math.random() * 120 - 60) + 'px;';
-        motes.appendChild(m);
-      }
-    }
-    [motes, mist, sun, halo].forEach(function (el) { document.body.prepend(el); });
-
-    function stagger() {
-      var rows = document.querySelectorAll('.rows .row');
-      for (var i = 0; i < rows.length; i++) rows[i].style.setProperty('--i', i);
-    }
-    stagger();
-    var rowsEl = document.querySelector('.rows');
-    if (rowsEl && window.MutationObserver) new MutationObserver(stagger).observe(rowsEl, { childList: true, subtree: true });
-
-    var wrap = document.querySelector('.wrap');
-
-    if (fine && !reduce) {
-      document.addEventListener('pointermove', function (e) {
-        var row = e.target.closest && e.target.closest('.row');
-        if (row) {
-          var r = row.getBoundingClientRect();
-          row.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-          row.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        }
-        if (wrap) {
-          var w = wrap.getBoundingClientRect();
-          var px = (e.clientX - w.left) / w.width, py = (e.clientY - w.top) / w.height;
-          wrap.style.setProperty('--cx', (px * 100) + '%');
-          wrap.style.setProperty('--cy', (py * 100) + '%');
-          var inside = px >= 0 && px <= 1 && py >= 0 && py <= 1;
-          wrap.style.transform = inside
-            ? 'perspective(1400px) rotateX(' + ((0.5 - py) * 2.4) + 'deg) rotateY(' + ((px - 0.5) * 3) + 'deg)'
-            : '';
-        }
-        sun.style.translate = ((e.clientX / window.innerWidth - 0.5) * 16) + 'px 0';
-      });
-    }
-
-    document.addEventListener('pointerdown', function (e) {
-      if (reduce) return;
-      var row = e.target.closest && e.target.closest('.row');
-      if (!row) return;
-      var r = row.getBoundingClientRect();
-      var d = Math.max(r.width, r.height) * 1.2;
-      var rp = document.createElement('span');
-      rp.className = 'ss-ripple';
-      rp.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px;';
-      row.appendChild(rp);
-      setTimeout(function () { rp.remove(); }, 650);
-    });
-
-    if (!fine && !reduce) {
-      window.addEventListener('scroll', function () {
-        sun.style.translate = '0 ' + (window.scrollY * -0.12) + 'px';
-      }, { passive: true });
-    }
+/* 天空、極光、海面與倒影：單一 WebGL 著色器，隨捲動改變緯度 */
+var SKY=(function(){
+  var FS=`precision highp float;
+uniform vec2 R;uniform float T,CAM,HOR,S,CX,WF,WN,HS,SUNY,SUNI,STAR,AUR,SNOW,SCRIM,WET,NUMA,NUMS,NUMY;
+uniform vec3 C0,C1,C2,CS,CW,CN;uniform sampler2D A,B,N;
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return ns(p)*.55+ns(p*2.1+7.)*.28+ns(p*4.3+3.)*.17;}
+vec4 over(vec4 a,vec4 b){return a+b*(1.-a.a);}
+vec4 sc(sampler2D t,vec2 p,float dx,float half_){vec2 u=vec2((p.x-dx)*.5+.5,1.-p.y);if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return vec4(0);return texture2D(t,vec2(u.x,u.y*.496+half_));}
+vec3 aur(vec2 q){ /* 三層光幕：下緣銳利、往上拖出長射線 */
+  if(AUR<.01||q.y<.0)return vec3(0);vec3 c=vec3(0);
+  for(float i=0.;i<3.;i++){float x=q.x*(.85+i*.22)+i*3.7;
+    float bend=(ns(vec2(x*.8+T*.03,i*5.+T*.02))-.5)*.95+(ns(vec2(x*2.3-T*.05,i*9.))-.5)*.30;
+    float base=.50+i*.20+bend;float y=q.y-base;
+    float fold=ns(vec2(x*1.7+bend*3.+T*.04,i*7.+3.));
+    float ray=.35+.65*ns(vec2(x*17.+bend*22.,T*.16+i*4.))*(.55+.9*ns(vec2(x*46.+bend*40.,T*.3)));
+    float L=.30+.55*fold;float up=exp(-max(y,0.)/L*2.1)*smoothstep(-.045,.03,y);float glow=exp(-abs(y)*4.5)*.28;
+    vec3 col=mix(vec3(.22,.92,.56),vec3(.12,.70,.80),smoothstep(.06,.45,y));col=mix(col,vec3(.62,.28,.92),smoothstep(.28,.95,y));
+    c+=col*(up*ray*1.25+glow)*smoothstep(.12,.62,fold)*(1.-i*.22);}
+  return c*AUR*.80*smoothstep(.0,.22,q.y);}
+vec3 sky(vec2 q,float lite){
+  float y=clamp(q.y/HS,0.,1.);vec3 c=mix(C2,C1,smoothstep(0.,.42,y));c=mix(c,C0,smoothstep(.32,1.,y));
+  float cl=fb(vec2(q.x*1.1+T*.012,q.y*7.));c=mix(c,mix(C2,vec3(1),.35),smoothstep(.56,.86,cl)*.34*smoothstep(.75,.05,y)*(1.-STAR*.75));
+  if(STAR>.01&&lite<.5){vec2 g=q*46.;vec2 id=floor(g);float s=h1(id);if(s>.93){vec2 o=fract(g)-.5-(vec2(h1(id+3.),h1(id+8.))-.5)*.7;c+=smoothstep(.09*s,.0,length(o))*STAR*(.5+.5*sin(T*(1.+s)+s*90.))*smoothstep(.04,.3,y);}}
+  float dsun=length(q-vec2(.0,SUNY));c+=CS*SUNI*(exp(-dsun*3.2)*.55);c=mix(c,CS*1.02,smoothstep(.205,.2,dsun)*step(.001,SUNI)*min(1.,SUNI*1.4)*.92);
+  c+=aur(q);return c;}
+vec4 num(vec2 q){vec2 u=vec2(q.x/(NUMS*2.)+.5,1.-(q.y-NUMY)/NUMS);if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return vec4(0);float a=texture2D(N,u).a*NUMA*mix(.55,1.,smoothstep(.95,.35,u.y));return vec4(CN*a,a);}
+vec4 land(vec2 q){float i=floor(CAM),f=CAM-i;
+  vec4 n=over(sc(A,q,-f*WN,.502),sc(B,q,(1.-f)*WN,.502));
+  vec4 r=over(sc(A,q,-f*WF,.002),sc(B,q,(1.-f)*WF,.002));
+  r.rgb=mix(r.rgb,C2*r.a,.20*(1.-smoothstep(0.,.35,q.y))+.05);return over(n,r);}
+vec3 world(vec2 q,float lite){vec3 c=sky(q,lite);if(lite<.5){vec4 n=num(q);c=c*(1.-n.a)+n.rgb;}vec4 l=land(q);return c*(1.-l.a)+l.rgb;}
+void main(){
+  vec2 px=gl_FragCoord.xy;vec2 q=vec2(px.x-CX,px.y-HOR)/S;vec3 c;
+  if(q.y>=0.)c=world(q,0.);
+  else{float d=-q.y,z=1./(d+.045);float w=ns(vec2(q.x*z*1.3+T*.12,z*3.2+T*.55))-.5+.5*(ns(vec2(q.x*z*3.1-T*.2,z*7.+T*.9))-.5);
+    vec2 r=vec2(q.x+w*(.018+d*.11),d*1.06+abs(w)*(.01+d*.16));c=world(r,1.);
+    float fr=mix(.80-.24*WET,.22-.08*WET,smoothstep(0.,.62-.24*WET,d));c=mix(CW,c,fr);
+    c+=CS*SUNI*smoothstep(.22,.42,w)*exp(-abs(q.x)*5.)*.5*smoothstep(.75,.0,d);
+    c+=smoothstep(.40,.55,w)*mix(C2,vec3(1),.3)*.10;c=mix(c,C2,exp(-d*70.)*.45);}
+  if(SNOW>.01){for(float i=1.;i<4.;i++){float k=5.+i*4.;vec2 g=q*k+vec2(T*.25*i+sin(T*.3+i)*.6,T*(.7+.2*i));vec2 id=floor(g);float s=h1(id+i*17.);if(s>.62){vec2 o=fract(g)-.5-(vec2(h1(id+1.),h1(id+5.))-.5)*.6;c+=smoothstep(.10*s,.02,length(o))*SNOW*.6;}}}
+  float sx=px.x/R.x;c=mix(c,c*vec3(.34,.38,.52),SCRIM*smoothstep(.62,.0,sx));
+  c+=(h1(px+fract(T))-.5)*.022;gl_FragColor=vec4(c,1);}`;
+  var hx=function(s){return[1,3,5].map(function(i){return parseInt(s.substr(i,2),16)/255;});};
+  /* 依緯度的天色：[緯度, 天頂, 中層, 地平線, 日光, 海水, 數字, 太陽高, 太陽強, 星, 極光, 雪, 左側壓暗] */
+  var K=[[-40,'#5E8FC9','#F2B8A0','#FFE3B0','#FFF1C4','#27557A','#FFF4DC',.30,.55,0,0,0,0],
+    [0,'#3FA9B8','#9BDCCB','#FFF0BE','#FFF6CF','#136B7C','#FFF9E6',.62,.5,0,0,0,0],
+    [25.3,'#3D93D6','#9CD3EE','#FFF0CC','#FFFBEA','#145F86','#FFFDF2',.70,.45,0,0,0,0],
+    [35.3,'#C4709A','#FF9470','#FFCB74','#FFE9A6','#4A2F68','#FFF0CC',.46,.8,0,0,0,0],
+    [46,'#5E458F','#AE527C','#FFB47A','#FFDCA0','#352C5E','#FFE8D2',.30,.6,.05,0,0,.35],
+    [55.7,'#33357C','#8A5596','#FFAC86','#FFD0A0','#262858','#FFE2CC',.10,.35,.25,0,0,.35],
+    [59.3,'#1B2566','#4B4DA0','#F0A0AC','#FFC9B8','#181E4E','#FFDCD8',0,.12,.6,.0,0,.3],
+    [64.1,'#0B2546','#2B6489','#B4DCDC','#D8F2EE','#0C2A44','#E6F7F6',0,0,.8,.28,.55,.3],
+    [68.2,'#050D28','#0E2F50','#37808A','#8FE8D0','#06182F','#D6FFF0',0,0,1,1,.0,.2],
+    [90,'#03071A','#091D3D','#1F5F78','#8FE8D0','#041226','#E6FFF7',0,0,1,1.25,.35,.1]];
+  K.forEach(function(k){for(var i=1;i<7;i++)k[i]=hx(k[i]);});
+  function pal(l){var i=0;l=Math.max(K[0][0],Math.min(90,l));while(i<K.length-2&&l>K[i+1][0])i++;var a=K[i],b=K[i+1],t=(l-a[0])/(b[0]-a[0]);return a.map(function(v,j){return j>0&&j<7?v.map(function(x,m){return x+(b[j][m]-x)*t;}):v+(b[j]-v)*t;});}
+  function make(cv,scenes){
+    var gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});if(!gl)return null;
+    function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o;}
+    var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;gl.useProgram(pr);
+    var bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'p');gl.vertexAttribPointer(gl.getAttribLocation(pr,'p'),2,gl.FLOAT,false,0,0);
+    var L={};function u(n){return n in L?L[n]:(L[n]=gl.getUniformLocation(pr,n));}
+    gl.uniform1i(u('A'),0);gl.uniform1i(u('B'),1);gl.uniform1i(u('N'),2);
+    var small=Math.min(innerWidth,innerHeight)<600,TS=small?1024:2048,cache={};
+    function blank(){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));return t;}
+    var clk=0;function tex(k){if(cache[k]){cache[k].u=++clk;return cache[k].t;}var ks=Object.keys(cache);if(ks.length>=8){ks.sort(function(a,b){return cache[a].u-cache[b].u;});var od=cache[ks[0]];od.dead=true;gl.deleteTexture(od.t);delete cache[ks[0]];}var e=cache[k]={t:blank(),ok:false,u:++clk};e.p=new Promise(function(res){var im=new Image();im.onload=function(){if(e.dead)return res();var c=document.createElement('canvas');c.width=c.height=TS;c.getContext('2d').drawImage(im,0,0,TS,TS);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,e.t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);e.ok=true;res();if(api.onload)api.onload();};im.onerror=res;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(SCENES.svg(k));});return e.t;}
+    var nc=document.createElement('canvas');nc.width=1024;nc.height=512;var nx=nc.getContext('2d'),nt=blank(),last='';
+    function number(s){if(s===last)return;last=s;nx.clearRect(0,0,1024,512);nx.fillStyle='#fff';nx.textAlign='center';nx.textBaseline='alphabetic';nx.font='470px "WDXL Lubrifont TC",sans-serif';var w=nx.measureText(s).width,k=Math.min(1,990/w);nx.save();nx.translate(512,430);nx.scale(k,1);nx.fillText(s,0,0);nx.restore();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,nt);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,nc);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);}
+    var q=1;
+    var api={tex:tex,ready:function(k){tex(k);return cache[k].p;},redrawNumber:function(){last='';},
+      quality:function(v){if(v!=null)q=v;return q;},
+      draw:function(o){ /* o:{t,cam,lat,keys,scenesCount} */
+        var W=innerWidth,H=cv.clientHeight||innerHeight,wide=W>=900&&W>H*.95,d=Math.min(devicePixelRatio||1,wide?1.25:1.6)*q,w=Math.round(W*d),h=Math.round(H*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}gl.viewport(0,0,w,h);
+        var p=pal(o.lat),i=Math.floor(o.cam),S=wide?Math.min(H*.66,W*.40):Math.min(H*.42,W*1.0),vh=Math.min(H,o.vh||H),hor=wide?H-vh*.73:H-vh*.525,cx=wide?W*.655:W*.5,asp=W/S;
+        gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex(o.keys[i]));gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex(o.keys[Math.min(i+1,o.keys.length-1)]));
+        number(o.num);
+        var F={T:o.t,CAM:o.cam,HOR:hor*d,S:S*d,CX:cx*d,WF:asp*.62+1.02,WN:asp*.72+1.2,HS:(H-hor)/S,SUNY:p[7],SUNI:p[8],STAR:p[9],AUR:p[10],SNOW:o.still?p[11]*.8:p[11],SCRIM:wide?p[12]:0,WET:wide?0:1,NUMA:o.numA==null?.9:o.numA,NUMS:wide?1.08:.86,NUMY:wide?.06:.26};
+        for(var k in F)gl.uniform1f(u(k),F[k]);gl.uniform2f(u('R'),w,h);['C0','C1','C2','CS','CW','CN'].forEach(function(n,j){gl.uniform3fv(u(n),p[j+1]);});
+        gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,nt);gl.drawArrays(gl.TRIANGLES,0,3);}
+    };
+    return api;
   }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  return {make:make,pal:pal};
 })();
+
+</script>
+<script>
+(function(){
+/* ═════ 設定：平常不用改，內容都在 Google 試算表 ═════ */
+var SHEET='https://docs.google.com/spreadsheets/d/12f3SMzGOD-3pMCSmdQTnzL9-UWm7hBeQm2RWgVGYEMA/gviz/tq?tqx=out:csv&headers=1&gid=0';
+var POST='https://script.google.com/macros/s/AKfycbzWwtTkl-BvP8DUinm9R92WEx9yoPNG8iZRUgiTXe0WZYMEK_FAvXkpYPXohLFeot19/exec';
+var YT='https://www.youtube.com/@OceanandYvonne';
+var CACHE='oy_guides_v2';
+/* 試算表讀不到時的備用清單 */
+var DEF=[
+ {key:'kamakura',show:'Y',group:'日本 JAPAN',title:'鎌倉攻略',sub:'Kamakura',guide:'鎌倉',desc:'填寫資料後，我們把鎌倉必去景點與路線整理好寄給你，完全免費。',icon:'torii'},
+ {key:'iceland',show:'Y',group:'北歐 NORDIC',title:'冰島住宿攻略',sub:'Iceland',guide:'冰島住宿',desc:'填寫資料後，我們會把整理好的冰島各地區住宿推薦與訂房眉角寄給你，完全免費。',icon:'mountain'},
+ {key:'lofoten',show:'Y',group:'北歐 NORDIC',title:'羅弗敦景點攻略',sub:'Lofoten',guide:'羅弗敦景點',desc:'填寫資料後，我們把羅弗敦必去景點與隱藏版路線整理好寄給你，完全免費。',icon:'waves'},
+ {key:'copenhagen',show:'Y',group:'北歐 NORDIC',title:'哥本哈根行程表',sub:'Copenhagen',guide:'哥本哈根行程',desc:'填寫資料後，我們把哥本哈根行程表整理好寄給你，完全免費。',icon:'calendar'},
+ {key:'stockholm',show:'Y',group:'北歐 NORDIC',title:'斯德哥爾摩景點',sub:'Stockholm',guide:'斯德哥爾摩景點',desc:'填寫資料後，我們把斯德哥爾摩必去景點與路線整理好寄給你，完全免費。',icon:'house'},
+ {key:'slovenia',show:'Y',group:'歐洲 EUROPE',title:'斯洛維尼亞攻略',sub:'Slovenia',guide:'斯洛維尼亞',desc:'填寫資料後，我們把斯洛維尼亞必去景點與路線整理好寄給你，完全免費。',icon:'mountain'}];
+/* 試算表「影片」沒填時的預設影片 */
+var VID={kamakura:'3siPkXCyLrI',iceland:'pM_FO-xFgnY',lofoten:'huu2dPXUJsc',copenhagen:'jtMXQRAUmt4',stockholm:'0SMF0KDP_zM'};
+/* 試算表「緯度」沒填時，用地名猜 */
+var LAT=[[/slovenia|斯洛維尼亞|布萊德|盧比安納|皮蘭/i,46.1],[/kamakura|鎌倉/i,35.3],[/copenhagen|哥本哈根/i,55.7],[/stockholm|斯德哥爾摩/i,59.3],[/lofoten|羅弗敦/i,68.2],[/iceland|冰島/i,64.1],[/angkor|吳哥|暹粒/i,13.4],[/bangkok|曼谷/i,13.8],[/北碧|kanchanaburi/i,14],[/laos|寮國|龍坡邦/i,19.9],[/清邁|chiang ?mai/i,18.8],[/沖繩|okinawa/i,26.2],[/大阪|osaka/i,34.7],[/京都|kyoto/i,35],[/東京|tokyo/i,35.7],[/北海道|札幌|hokkaido|sapporo/i,43.1],[/釜山|busan/i,35.2],[/首爾|seoul/i,37.6],[/拉達克|ladakh/i,34.2],[/葡萄牙|里斯本|portugal|lisbo/i,38.7],[/塔吉克|tajik/i,38.6],[/吉爾吉斯|kyrgyz/i,42.9],[/阿克套|aktau/i,43.7],[/哈薩克|阿拉木圖|kazakh|almaty/i,43.2],[/南非|開普敦|south africa|cape town/i,-33.9],[/坦尚尼亞|tanzania/i,-3.4],[/挪威|norway|卑爾根|bergen/i,60.4],[/丹麥|denmark/i,55.7],[/瑞典|sweden/i,59.3],[/芬蘭|赫爾辛基|finland/i,60.2]];
+var SCN=[[/kamakura|鎌倉/i,'kamakura'],[/copenhagen|哥本哈根/i,'copenhagen'],[/stockholm|斯德哥爾摩/i,'stockholm'],[/iceland|冰島/i,'iceland'],[/lofoten|羅弗敦/i,'lofoten'],[/slovenia|斯洛維尼亞/i,'slovenia']];
+var COL={key:'key','顯示':'show','分組':'group','標題':'title','英文':'sub','攻略名稱':'guide','說明':'desc','顏色':'color','圖示':'icon','網址':'url','連結':'url','影片':'video','緯度':'lat','場景':'scene'};
+
+var $=function(i){return document.getElementById(i);},main=$('main'),rule=$('rule'),dlg=$('dlg'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
+var FORMS={contact:{title:'留言給我們',guide:'留言',desc:'合作邀請、旅遊問題、或任何想說的話都歡迎。',msg:true}};
+var stops=[],engine=null,allHTML='';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pick(T,g){var s=[g.key,g.title,g.sub,g.group].join(' ');for(var i=0;i<T.length;i++)if(T[i][0].test(s))return T[i][1];return null;}
+function vid(s){var m=String(s||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/)||String(s||'').match(/^([\w-]{11})$/);return m?m[1]:'';}
+function safe(u){u=String(u||'').trim();if(u&&!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;return/^(https?|mailto):/i.test(u)?u:'';}
+function csv(t){var rs=[],r=[],c='',q=false;for(var i=0;i<t.length;i++){var h=t[i];if(q){if(h==='"'){if(t[i+1]==='"'){c+='"';i++;}else q=false;}else c+=h;}else if(h==='"')q=true;else if(h===','){r.push(c);c='';}else if(h==='\n'||h==='\r'){if(h==='\r'&&t[i+1]==='\n')i++;r.push(c);rs.push(r);r=[];c='';}else c+=h;}if(c||r.length){r.push(c);rs.push(r);}if(!rs.length)return[];
+  var H=rs[0].map(function(x){x=x.trim();return COL[x]||COL[x.toLowerCase()]||null;});
+  return rs.slice(1).map(function(r,n){var o={};H.forEach(function(k,j){if(k&&(r[j]||'').trim())o[k]=r[j].trim();});o.title=o.title||o.guide||o.sub||o.key||'';if(!o.key)o.key='row'+(n+2);return o;}).filter(function(o){return o.title;});}
+
+function deg(l){return Math.round(Math.abs(l))+'°';}
+function lamp(g){return g.lat<42;}
+function render(list){
+  list=list.filter(function(g){return!/^(n|no|否|隱藏|0|false)$/i.test(g.show||'');});
+  var links=[],gs=[],used={};
+  list.forEach(function(g){var o=Object.assign({},g);o.url=safe(g.url);if(g.url&&!o.url)return;var l=parseFloat(g.lat);o.lat=isNaN(l)?(pick(LAT,g)||AUTO.find([g.title,g.sub,g.key].join(' '))):Math.max(-60,Math.min(89,l));
+    if(o.url&&o.lat==null){links.push(o);return;}
+    o.known=o.lat!=null;if(!o.known)o.lat=57;o.v=vid(g.video)||VID[g.key]||'';
+    /* 六個主打地點有手繪場景；同一地點的第二份攻略、以及其他所有地點，都自動產生 */
+    var own=(g.scene&&SCENES.has(g.scene))?g.scene:pick(SCN,g);if(own&&!used[own]){used[own]=1;o.scene=own;}else o.scene=SCENES.auto({key:/^row\d+$/.test(g.key)?'':g.key,title:g.title,sub:g.sub||'',group:g.group||'',icon:g.icon||'',lat:o.lat});
+    if(!o.url)FORMS[g.key]={title:g.title,guide:g.guide||g.title,desc:g.desc||'',msg:false,scene:o.scene,lat:o.lat};gs.push(o);});
+  gs.sort(function(a,b){return a.lat-b.lat;});
+  stops=[{id:'home',lat:25.3,scene:'taiwan',num:'25°',name:'出發'}].concat(gs.map(function(g){return{id:'g-'+g.key,lat:g.lat,scene:g.scene,num:g.known?deg(g.lat):'',name:g.title};}),[{id:'next',lat:90,scene:'pole',num:'90°',name:'下一站'}]);
+  function li(g){return'<li><a href="#g-'+esc(g.key)+'"><i>'+(g.known?deg(g.lat):'')+'</i>'+esc(g.title)+'</a></li>';}
+  function ls(){return(gs.length>6?gs.slice(-5):gs).map(li).join('')+(gs.length>6?'<li><button type="button" data-all><i></i>看全部 '+gs.length+' 份</button></li>':'');}
+  var gn=[],by={};list.forEach(function(x){var g=gs.filter(function(y){return y.key===x.key;})[0];if(!g)return;var n=g.group||'其他';if(!by[n]){by[n]=[];gn.push(n);}by[n].push(g);});
+  allHTML=gn.map(function(n){return'<h4>'+esc(n.split(/\s+/)[0])+'</h4><ul class="list">'+by[n].map(li).join('')+'</ul>';}).join('')+(links.length?'<h4>其他連結</h4><ul class="list">'+links.map(function(l){return'<li><a href="'+esc(l.url)+'" target="_blank" rel="noopener"><i></i>'+esc(l.title)+'</a></li>';}).join('')+'</ul>':'');
+  var h='<section class="stop" id="home"><div class="card'+' dk"><h1><span>一路往北，</span><span>走到極光底下</span></h1><p class="desc">收集旅途中的不期而遇，與那些剛好很好吃的蔬食日常。選一站，把免費攻略帶走。</p><ul class="list" aria-label="免費攻略">'+ls()+'</ul></div></section>';
+  gs.forEach(function(g){h+='<section class="stop" id="g-'+esc(g.key)+'"><div class="card'+(lamp(g)?' dk':'')+'"><h2>'+esc(g.title)+'</h2>'+(g.sub?'<p class="en">'+esc(g.sub)+(g.known?'，'+(g.lat<0?'南緯 ':'北緯 ')+Math.abs(g.lat).toFixed(1)+' 度':'')+'</p>':'')+(g.desc?'<p class="desc">'+esc(g.desc.replace(/^填寫資料後，/,''))+'</p>':'')+'<div class="acts">'+
+    (g.url?'<a class="go" href="'+esc(g.url)+'" target="_blank" rel="noopener">前往查看</a>':'<button class="go" type="button" data-form="'+esc(g.key)+'">免費索取攻略</button>')+
+    (g.v?'<a class="film" href="https://www.youtube.com/watch?v='+g.v+'" target="_blank" rel="noopener"><span class="th"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+g.v+'/mqdefault.jpg"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#12233F" opacity=".82"/><path d="M13.5 10.5v13l11-6.500z" fill="#FFCF6E"/></svg></span><b>先看這趟的影片</b></a>':'')+'</div></div></section>';});
+  h+='<section class="stop end" id="next"><div class="card"><h2><span>下一站，</span><span>想看哪裡？</span></h2><p class="desc">合作邀請、旅遊問題、或任何想說的話都歡迎。</p><div class="acts"><button class="go" type="button" data-form="contact">留言給我們</button></div><ul class="list" aria-label="更多連結"><li><a href="'+YT+'" target="_blank" rel="noopener">訂閱 YouTube 頻道</a></li>'+links.map(function(l){return'<li><a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.title)+'</a></li>';}).join('')+'</ul><p class="foot">© '+new Date().getFullYear()+' Ocean &amp; Yvonne</p></div></section>';
+  if(main.innerHTML&&main.dataset.h===h)return;main.dataset.h=h;main.innerHTML=h;
+  if(!engine)stops.forEach(function(s,i){var P=SKY.pal(s.lat),c=function(k){return'rgb('+P[k].map(function(v){return Math.round(v*255);}).join(',')+')';};main.children[i].style.background='url("data:image/svg+xml,'+encodeURIComponent(SCENES.svg(s.scene).replace('height="1600" viewBox="0 0 1600 1600"','height="800" viewBox="0 800 1600 800"'))+'") '+(wide()?'right 0 bottom 16vh/62vw auto':'center bottom 47.5svh/auto 42svh')+' no-repeat,linear-gradient('+c(1)+','+c(2)+' 40%,'+c(3)+' '+(wide()?'84':'52.5')+'%,'+c(5)+' '+(wide()?'84':'52.5')+'%)';});
+  var lo=stops.slice(1,-1).reduce(function(m,s){return Math.min(m,s.lat);},25.3),last=-9,H=innerHeight*.68;
+  rule.innerHTML=stops.slice().map(function(s,i){return{s:s,y:1-(s.lat-lo)/(90-lo)};}).map(function(o){return'<a href="#'+esc(o.s.id)+'" style="top:'+(o.y*100).toFixed(2)+'%"><span>'+esc(o.s.name)+'</span></a>';}).join('');
+  $('dlgH').dataset.k='';if(engine){prime();}cam=-1;tick(true);
+}
+/* ── 旅程捲動 ── */
+var cam=0,target=0,W=innerWidth,cards=[];
+function wide(){return innerWidth>=900&&innerWidth>innerHeight*.95;}
+function progress(){var ss=main.children,y=scrollY,i;for(i=0;i<ss.length-1;i++){var a=ss[i].offsetTop,b=ss[i+1].offsetTop;if(y<b)return i+Math.max(0,(y-a)/(b-a));}return ss.length-1;}
+function rest(p){var i=Math.floor(p),f=p-i;f=Math.max(0,Math.min(1,(f-.08)/.84));f=f*f*(3-2*f);return i+f;}
+var t0=performance.now(),slow=0,frames=0,lastT=0,curI=-1;
+function prime(){var i=Math.round(target);[i,i+1,i-1].forEach(function(k){if(stops[k])engine.tex(stops[k].scene);});}
+function tick(force){
+  if(!stops.length)return;var p=progress();target=rest(p);if(reduce.matches)target=Math.round(p);
+  cam=cam<0||reduce.matches?target:cam+(target-cam)*.16;if(Math.abs(cam-target)<.0004)cam=target;
+  var i=Math.min(stops.length-2,Math.floor(cam)),f=cam-i,a=stops[i],b=stops[i+1],lat=a.lat+(b.lat-a.lat)*f,n=Math.round(cam);
+  var num=f<.002?a.num:f>.998?b.num:deg(lat);
+  for(var k=0;k<main.children.length;k++){var d=Math.abs(p-k),o=Math.max(0,Math.min(1,1.25-d*3.2)),c=main.children[k].firstChild;if(c.__o!==o){c.__o=o;c.style.opacity=o;}}
+  if(n!==curI||force){curI=n;[].forEach.call(rule.children,function(x,j){j===n?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current');});var dk=stops[n].lat<42;rule.classList.toggle('dark',dk);$('top').classList.toggle('dark',stops[n].lat<40);if(engine)prime();}
+  if(engine)engine.draw({t:reduce.matches?8:(performance.now()-t0)/1000+8,cam:i+f,lat:lat,keys:stops.map(function(s){return s.scene;}),num:num,vh:main.firstChild.offsetHeight,still:reduce.matches});
+}
+function loop(now){
+  if(lastT&&now-lastT<200){slow+=now-lastT;if(++frames===50){var ms=slow/50;if(ms>30&&engine&&engine.quality()>.5)engine.quality(engine.quality()*.8);slow=frames=0;}}lastT=now;
+  if(!document.hidden)tick();if(!reduce.matches)requestAnimationFrame(loop);}
+
+/* ── 表單 ── */
+function show(t,sc,lat,html){
+  var P=SKY.pal(lat),rgb=function(c){return'rgb('+c.map(function(v){return Math.round(v*255);}).join(',')+')';};
+  var one=SCENES.svg(sc).replace('height="1600" viewBox="0 0 1600 1600"','height="560" viewBox="0 1040 1600 560"');
+  $('dlgH').style.background='url("data:image/svg+xml,'+encodeURIComponent(one)+'") center bottom/auto 100% no-repeat,linear-gradient('+rgb(P[2])+','+rgb(P[3])+')';
+  $('dlgT').textContent=t;$('dlgB').innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('dlgT').focus({preventScroll:true});document.documentElement.style.overflow='hidden';}
+function open(k){var f=FORMS[k];if(!f)return;
+  show(f.title,f.scene||'pole',f.lat==null?90:f.lat,'<form novalidate><p>'+esc(f.desc)+'</p><label class="f">名字<input name="n" autocomplete="name"></label><label class="f">Email（必填）<input name="e" type="email" inputmode="email" autocomplete="email" required><span class="err" hidden>請輸入可以收信的 Email，例如 name@gmail.com</span></label><label class="f">'+(f.msg?'留言內容（必填）':'想問的問題（選填）')+'<textarea name="m"'+(f.msg?' required':'')+'></textarea><span class="err" hidden>寫幾個字再送出吧</span></label><button class="go">'+(f.msg?'送出留言':'送出申請')+'</button><p class="err" id="fe" role="alert" hidden>沒有送出去。檢查一下網路，再按一次送出。</p>'+(f.msg?'':'<p class="note">送出後，到任一支 YouTube 影片留言「我要攻略」，我們看到就寄。</p>')+'</form>');
+  var fm=$('dlgB').firstChild;fm.onsubmit=function(e){e.preventDefault();send(k,f,fm);};}
+function all(){show('全部攻略','taiwan',25.3,'<div class="dir">'+allHTML+'</div>');}
+function mark(el,bad){el.classList.toggle('bad',bad);el.setAttribute('aria-invalid',bad);el.parentNode.querySelector('.err').hidden=!bad;}
+async function send(k,f,fm){var e=fm.e.value.trim(),m=fm.m.value.trim(),be=!/^\S+@\S+\.\S+$/.test(e),bm=f.msg&&!m;mark(fm.e,be);mark(fm.m,bm);if(be){fm.e.focus();return;}if(bm){fm.m.focus();return;}
+  var b=fm.querySelector('.go'),t=b.textContent;b.disabled=true;b.textContent='送出中…';$('fe').hidden=true;
+  try{await fetch(POST,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:k,guide:f.guide,name:fm.n.value.trim(),email:e,message:m,timestamp:new Date().toISOString()})});
+    $('dlgB').innerHTML=f.msg?'<div class="done" role="status"><h4>留言已送出</h4><p>感謝你的訊息，我們看到後會盡快回覆。</p><a class="go" href="'+YT+'" target="_blank" rel="noopener">前往 YouTube 頻道</a></div>':'<div class="done" role="status"><h4>還差一步</h4><p>我們收到你的申請了。請到 YouTube 任一支影片下方留言「<b>我要攻略</b>」，我們看到後就會把攻略寄給你。</p><a class="go" href="'+(VID[k]?'https://www.youtube.com/watch?v='+VID[k]:YT)+'" target="_blank" rel="noopener">前往 YouTube 留言</a></div>';
+  }catch(x){b.disabled=false;b.textContent=t;$('fe').hidden=false;}}
+dlg.addEventListener('close',function(){document.documentElement.style.overflow='';});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});$('dlgX').onclick=function(){dlg.close();};
+function jump(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:reduce.matches?'auto':'smooth'});}
+document.addEventListener('click',function(e){if(e.target.closest('[data-all]')){all();return;}var b=e.target.closest('[data-form]');if(b){open(b.dataset.form);return;}var a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();if(dlg.open){dlg.close();document.documentElement.style.overflow='';}jump(decodeURIComponent(a.getAttribute('href').slice(1)));}});
+$('allBtn').onclick=all;
+
+/* ── 啟動 ── */
+try{engine=SKY.make($('sky'));}catch(x){console.warn(x);}
+if(!engine){document.documentElement.classList.add('nogl');$('sky').hidden=true;}
+var c=null;try{c=JSON.parse(localStorage.getItem(CACHE)||'null');}catch(x){}
+if(engine)engine.onload=function(){if(reduce.matches)tick(true);};
+render(c&&c.length?c:DEF);
+if(document.fonts)document.fonts.load('100px "WDXL Lubrifont TC"','0123456789°').then(function(){if(engine)engine.redrawNumber();tick(true);});
+if(reduce.matches){addEventListener('scroll',function(){tick();},{passive:true});addEventListener('resize',function(){tick(true);});}
+else requestAnimationFrame(loop);
+fetch(SHEET,{cache:'no-store'}).then(function(r){if(!r.ok)throw r.status;return r.text();}).then(function(t){var l=csv(t);if(!l.length)return;try{localStorage.setItem(CACHE,JSON.stringify(l));}catch(x){}render(l);}).catch(function(){});
+if(location.hash)setTimeout(function(){var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)el.scrollIntoView();},60);
+window.__oy={render:render,csv:csv,open:open};
+})();
+
 </script>
 </body>
 </html>
